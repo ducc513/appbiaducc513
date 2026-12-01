@@ -42,9 +42,10 @@ body {
 button { font: inherit; color: inherit; cursor: pointer; border: 0; }
 button:focus-visible, input:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
 .app {
-  height: 100%; height: 100dvh; display: flex; flex-direction: column; gap: 12px;
-  padding-left: max(14px, env(safe-area-inset-left, 0px));
-  padding-right: max(14px, env(safe-area-inset-right, 0px));
+  height: 100%; height: var(--sh, 100dvh); display: flex; flex-direction: column; gap: 12px;
+  /* màn ngang iPhone: chừa lề tai thỏ ít thôi cho app rộng hơn */
+  padding-left: max(10px, calc(env(safe-area-inset-left, 0px) - 22px));
+  padding-right: max(10px, calc(env(safe-area-inset-right, 0px) - 22px));
   padding-top: max(10px, env(safe-area-inset-top, 0px));
   padding-bottom: max(20px, env(safe-area-inset-bottom, 0px));
   position: relative;
@@ -101,6 +102,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--brass); out
 .tool#openChap.on { background: var(--brass); color: #1a1a1a; }
 .chap-btn.on { background: var(--brass); color: #1a1a1a; }
 .chap-now { text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 14px; line-height: 18px; color: #1a1a1a; background: var(--brass); border-radius: 8px; padding: 1px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; }
+button.chap-now { border: 0; width: 100%; cursor: pointer; }
+button.chap-now:active { filter: brightness(.85); }
 .chap-now small { font-family: var(--font-body); font-size: 11px; font-weight: 600; opacity: .8; margin-left: 4px; }
 .balls.six { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; gap: 10px 10px; }
 .balls.six .ball { width: min(58px, 100%); }
@@ -124,8 +127,6 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--brass); out
 .chap-who button { height: 54px; border-radius: 12px; background: var(--pc, var(--line)); font-weight: 700; font-size: 15px; opacity: .55; line-height: 1.15; }
 .chap-who button small { display: block; font-size: 12px; font-weight: 600; opacity: .9; }
 .chap-who button[aria-pressed="true"] { opacity: 1; box-shadow: 0 0 0 3px var(--brass); }
-.cong-tg { height: 52px; font-size: 16px; }
-.cong-tg[aria-pressed="true"] { background: var(--brass) !important; color: #1a1a1a; }
 .who button:disabled { opacity: .35; }
 .who button small { display: block; font-size: 12px; font-weight: 600; opacity: .85; }
 
@@ -234,9 +235,9 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--brass); out
 .rotate { display: none; }
 @media (orientation: portrait) {
   html, body { overflow: hidden; }
-  body { position: fixed; top: 0; left: 0; width: 100vh; width: 100dvh; height: 100vw; transform-origin: top left; transform: rotate(90deg) translateY(-100%); }
+  body { position: fixed; top: 0; left: 0; width: 100vh; width: var(--sh, 100dvh); height: var(--sw, 100vw); transform-origin: top left; transform: rotate(90deg) translateY(-100%); }
   .app { height: 100%;
-    padding-left: max(14px, env(safe-area-inset-top, 0px)); padding-right: max(14px, env(safe-area-inset-bottom, 0px));
+    padding-left: max(10px, calc(env(safe-area-inset-top, 0px) - 22px)); padding-right: max(10px, env(safe-area-inset-bottom, 0px));
     padding-top: 10px; padding-bottom: 20px; }
   .app-credit { bottom: 3px; }
 }
@@ -274,7 +275,6 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--brass); out
       <button id="m-4710">4-7-10</button>
       <button id="m-la">Bài lá</button>
     </div>
-    <div class="van-badge" id="vanBadge"></div>
     <div class="spacer"></div>
     <button class="tool icon" id="undo" aria-label="Hoàn tác" title="Hoàn tác"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 7H4V2M4.5 7A8 8 0 1 1 4 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button class="tool dice" id="openRand" aria-label="Random người phá" title="Random người phá">
@@ -297,7 +297,6 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--brass); out
 <div class="sheet-bg" id="whoSheet" hidden>
   <div class="sheet">
     <h2 id="whoTitle"></h2>
-    <button class="tg cong-tg" id="congTg" aria-pressed="false" hidden></button>
     <div class="who" id="whoList"></div>
     <button class="close" id="whoCancel">Hủy</button>
   </div>
@@ -310,6 +309,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--brass); out
     <div class="chap-edit">
       <div class="chap-dir" id="chapDir"></div>
       <div class="chap-grid" id="chapGrid"></div>
+      <button class="close" id="chapFlip" style="background:var(--brass);color:#1a1a1a;font-weight:700" hidden></button>
     </div>
     <div class="row2" style="grid-template-columns:1fr">
       <button class="close" id="chapClose">Xong</button>
@@ -466,7 +466,7 @@ function chapList(mode = S.mode) {
 }
 function chapView(c) {
   const base = Math.floor(c.x), half = c.x % 1 !== 0;
-  const flip = half ? (((vanNow() - c.from) % 2) + 2) % 2 : 0;
+  const flip = half ? (c.flip || 0) : 0;
   return { ...c, n: base + flip, next: half ? base + 1 - flip : base, half };
 }
 // người chấp giver cho người được chấp receiver, hoặc null
@@ -519,7 +519,6 @@ function render() {
   $("m-4710").setAttribute("aria-pressed", String(S.mode === "4710"));
   $("m-la").setAttribute("aria-pressed", String(isLa()));
   $("undo").disabled = !inMode().length;
-  $("vanBadge").textContent = "Ván " + vanNow();
   $("foot").hidden = !isLa();
   $("openChap").hidden = isLa();
   $("openChap").classList.toggle("on", !isLa() && chapList().length > 0);
@@ -545,8 +544,16 @@ function renderDen() {
 function chapLine(p) {
   const cs = chapsFor(p.id);
   if (!cs.length) return el("div", { class: "hint", text: "Bấm bi " + p.name + " vừa ăn" });
-  const txt = cs.map(c => nameOf(c.giver) + " chấp số " + c.n + (c.half ? "→" + c.next : "")).join(" · ");
-  return el("div", { class: "chap-now", title: txt, text: txt });
+  const half = cs.some(c => c.half);
+  const txt = cs.map(c => nameOf(c.giver) + " chấp số " + c.n).join(" · ") + (half ? " ⇄" : "");
+  return el(half ? "button" : "div", { class: "chap-now", title: half ? "Chạm để đổi số chấp ,5" : txt, text: txt, onclick: half ? () => flipChap(p.id) : () => {} });
+}
+// chấp ,5: chạm để đổi qua lại X và X+1 (không còn đếm ván)
+function flipChap(receiver, giver) {
+  chapList().filter(c => c.receiver === receiver && c.x % 1 && (giver == null || c.giver === giver)).forEach(c => c.flip = c.flip ? 0 : 1);
+  save(); render();
+  const cs = chapsFor(receiver).filter(c => c.half);
+  if (cs.length) toast(cs.map(c => nameOf(c.giver) + " chấp " + nameOf(c.receiver) + " số " + c.n).join(" · "));
 }
 
 function renderLa() {
@@ -556,7 +563,6 @@ function renderLa() {
   const la = inMode().map(([h]) => h);
   let lastEnd = -1;
   la.forEach((h, i) => { if (!h.lo10) lastEnd = i; });
-  const vanNo = vanNow();
   const lo = {};
   S.players.forEach(p => lo[p.id] = 0);
   la.slice(lastEnd + 1).forEach(h => Object.entries(h.delta).forEach(([id, v]) => { if (id in lo) lo[id] += v; }));
@@ -566,7 +572,7 @@ function renderLa() {
     const kids = [el("div", { class: "ph" }, [el("span", { class: "pname", text: p.name }), el("span", { class: "ptot" }, [el("small", { text: "Tổng" }), document.createTextNode(fmt(t[p.id]))])]),
       el("div", { class: "plo" }, [
         el("span", { class: "pv" }, preview && p.id !== winner ? [el("small", { text: "Ván này" }), document.createTextNode(fmt(preview[p.id]))] : []),
-        el("span", {}, [el("small", { text: "Lỗ 10 ván " + vanNo }), document.createTextNode(fmt(lo[p.id]))])
+        el("span", {}, [el("small", { text: "Lỗ 10" }), document.createTextNode(fmt(lo[p.id]))])
       ])];
     if (p.id === winner) {
       kids.push(
@@ -607,22 +613,11 @@ function askWho(eater, ball) {
   const list = [btn({ class: "all" }, "Cả bàn", total, () => commitDen(null))]
     .concat(others.map(p => { const c = chapOf(p.id, eater) || chapOf(eater, p.id); return btn({ style: "--pc:" + colorOf(p) }, "Của " + p.name + (c ? " (chấp " + c.n + ")" : ""), pairPts(eater, p.id, ball.n), () => commitDen(p.id)); }));
   $("whoList").replaceChildren(...list);
-  // bi cuối có thể là "cộng bi": được điểm nhưng bi được đặt lại, chưa hết ván
-  const isLast = ball.n === LAST_BALL[S.mode];
-  $("congTg").hidden = !isLast; pending.cong = false; drawCong();
   $("whoSheet").hidden = false;
 }
-function drawCong() {
-  const on = !!(pending && pending.cong), n = pending ? pending.ball.n : "";
-  $("congTg").setAttribute("aria-pressed", String(on));
-  $("congTg").textContent = on ? "Cộng bi " + n + " · chưa hết ván" : "Bấm nếu là cộng bi (chưa hết ván)";
-}
-$("congTg").onclick = () => { if (pending) { pending.cong = !pending.cong; drawCong(); } };
 function commitDen(fouler) {
   const { eater, ball } = pending;
-  const cong = !!pending.cong && ball.n === LAST_BALL[S.mode];
-  const d = { type: "den", mode: S.mode, ball: ball.n, eater, fouler, end: ball.n === LAST_BALL[S.mode] && !cong };
-  if (cong) d.cong = true;
+  const d = { type: "den", mode: S.mode, ball: ball.n, eater, fouler };
   const delta = {};
   S.players.forEach(x => delta[x.id] = 0);
   (fouler != null ? [fouler] : S.players.filter(x => x.id !== eater).map(x => x.id)).forEach(id => { const v = pairPts(eater, id, ball.n); delta[id] -= v; delta[eater] += v; });
@@ -632,7 +627,7 @@ function commitDen(fouler) {
   S.history.push(d); save();
   $("whoSheet").hidden = true; pending = null;
   render();
-  toast(nameOf(eater) + " +" + d.delta[eater] + (fouler != null ? " · " + nameOf(fouler) + " " + d.delta[fouler] : " · cả bàn") + (cong ? " · cộng bi, vẫn ván " + vanNow() : ""));
+  toast(nameOf(eater) + " +" + d.delta[eater] + (fouler != null ? " · " + nameOf(fouler) + " " + d.delta[fouler] : " · cả bàn"));
 }
 
 /* ---------- bài lá: ăn lỗ 10 của ai, tính ngay ---------- */
@@ -682,7 +677,7 @@ function openChap() {
   $("chapTitle").textContent = "Chấp · Đền " + MODES[S.mode].label;
   $("chapPairs").replaceChildren(...pairs.map(([a, b]) => {
     const c = pairChap(a, b), sel = chapSel && chapSel[0] === a && chapSel[1] === b;
-    const kids = c ? [document.createTextNode(nameOf(c.giver) + " chấp " + nameOf(c.receiver) + " số " + fmtChap(c.x)), el("small", { text: c.half ? "Ván này số " + c.n + ", ván sau số " + c.next : "Con " + c.n + " = bi cuối" })]
+    const kids = c ? [document.createTextNode(nameOf(c.giver) + " chấp " + nameOf(c.receiver) + " số " + fmtChap(c.x)), el("small", { text: c.half ? "Đang chấp số " + c.n + " (chạm số vàng để đổi " + c.n + "⇄" + c.next + ")" : "Con " + c.n + " = bi cuối" })]
       : [document.createTextNode(nameOf(a) + " – " + nameOf(b)), el("small", { text: "Đánh đồng" })];
     return el("button", { class: c ? "on" : "", "aria-pressed": String(!!sel), onclick: () => { chapSel = [a, b]; chapDirSel = null; openChap(); } }, kids);
   }));
@@ -696,11 +691,13 @@ function openChap() {
   const xs = []; for (let x = 3; x <= 9; x += 0.5) xs.push(x);
   $("chapGrid").hidden = !giver;
   $("chapGrid").replaceChildren(...xs.map(x => el("button", { class: x % 1 ? "half" : "", "aria-pressed": String(!!cur && cur.giver === giver && cur.x === x), text: fmtChap(x), onclick: () => setChap(giver, giver === a ? b : a, x) })));
+  $("chapFlip").hidden = !(cur && cur.half);
+  if (cur && cur.half) { $("chapFlip").textContent = "Đang chấp số " + cur.n + " · bấm để đổi sang số " + cur.next; $("chapFlip").onclick = () => { flipChap(cur.receiver, cur.giver); openChap(); }; }
   $("chapSheet").hidden = false;
 }
 function setChap(giver, receiver, x) {
   const list = chapList(); S.chaps[S.mode] = list.filter(c => !(c.giver === giver && c.receiver === receiver) && !(c.giver === receiver && c.receiver === giver));
-  if (x != null) S.chaps[S.mode].push({ giver, receiver, x, from: vanNow() });
+  if (x != null) S.chaps[S.mode].push({ giver, receiver, x, flip: 0 });
   save(); render(); openChap();
 }
 $("openChap").onclick = () => openChap();
@@ -718,7 +715,7 @@ function renderHist() {
   if (!h.length) { $("hist").replaceChildren(el("p", { class: "muted", text: "Chưa có lượt nào ở chế độ này." })); return; }
   $("hist").replaceChildren(...vanList().reverse().map(([x, i, v]) => el("div", { class: "hitem" + (x.deleted ? " gone" : "") }, [
     el("div", {}, [
-      el("div", { class: "what", text: "Ván " + v + " · " + describe(x) }),
+      el("div", { class: "what", text: describe(x) }),
       el("div", { class: "delta", text: Object.entries(x.delta).filter(([, v]) => v).map(([id, v]) => nameOf(+id) + " " + fmt(v)).join(" · ") }),
       ...(x.deleted ? [el("div", { class: "deleted", text: "Đã xóa lúc " + hhmm(x.deleted) + (x.how ? " (" + x.how + ")" : "") })] : [])
     ]),
@@ -791,7 +788,6 @@ $("pinForm").addEventListener("submit", e => {
   }
   S.history = S.history.filter(h => modeOf(h) !== S.mode);
   if (S.mode === "la") { rows = {}; winner = null; }
-  chapList().forEach(c => c.from = 1);
   save();
   $("pinSheet").hidden = true; render(); toast("Đã xóa điểm " + modeName());
 });
@@ -815,6 +811,15 @@ async function lockLandscape() {
     if (screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape");
   } catch (e) {}
 }
+// đo đúng kích thước màn hình thật (iPhone hay tính sai vh/dvh), để app luôn phủ kín màn hình
+function fitScreen() {
+  const r = document.documentElement.style;
+  r.setProperty("--sw", window.innerWidth + "px"); r.setProperty("--sh", window.innerHeight + "px");
+}
+fitScreen();
+window.addEventListener("resize", fitScreen);
+window.addEventListener("orientationchange", () => setTimeout(fitScreen, 250));
+if (window.visualViewport) visualViewport.addEventListener("resize", fitScreen);
 // giữ màn hình sáng khi đang ghi điểm
 let lock = null;
 async function keepAwake() { try { if (!lock && navigator.wakeLock) { lock = await navigator.wakeLock.request("screen"); lock.addEventListener("release", () => lock = null); } } catch (e) {} }
