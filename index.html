@@ -889,20 +889,20 @@ async function lockLandscape() {
   } catch (e) {}
 }
 // đo đúng kích thước màn hình thật (iPhone hay tính sai vh/dvh), để app luôn phủ kín màn hình
+// đo vùng hiển thị thật bằng một khung cố định phủ kín (đặt ngoài body vì body bị xoay khi cầm dọc)
+const probe = document.createElement("div");
+probe.style.cssText = "position:fixed;top:0;left:0;right:0;bottom:0;visibility:hidden;pointer-events:none;z-index:-1";
+document.documentElement.appendChild(probe);
 function fitScreen() {
   const r = document.documentElement.style;
-  let w = window.innerWidth, h = window.innerHeight;
-  // app cài ra màn hình chính: iPhone đôi khi báo innerHeight thiếu, dùng kích thước màn hình thật
-  const standalone = matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone === true;
-  if (standalone && screen.width && screen.height) {
-    const long = Math.max(screen.width, screen.height), short = Math.min(screen.width, screen.height);
-    if (h > w) { w = short; h = long; } else { w = long; h = short; }
-  }
+  const w = probe.clientWidth || window.innerWidth, h = probe.clientHeight || window.innerHeight;
   r.setProperty("--sw", w + "px"); r.setProperty("--sh", h + "px");
 }
 fitScreen();
 window.addEventListener("resize", fitScreen);
-window.addEventListener("orientationchange", () => setTimeout(fitScreen, 250));
+window.addEventListener("orientationchange", () => { setTimeout(fitScreen, 250); setTimeout(fitScreen, 800); });
+window.addEventListener("load", fitScreen);
+setTimeout(fitScreen, 500);
 if (window.visualViewport) visualViewport.addEventListener("resize", fitScreen);
 // giữ màn hình sáng khi đang ghi điểm
 let lock = null;
