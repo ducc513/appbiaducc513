@@ -237,7 +237,7 @@ button.chap-now:active { filter: brightness(.85); }
   html, body { overflow: hidden; }
   body { position: fixed; top: 0; left: 0; width: 100vh; width: var(--sh, 100dvh); height: var(--sw, 100vw); transform-origin: top left; transform: rotate(90deg) translateY(-100%); }
   .app { height: 100%;
-    padding-left: max(10px, calc(env(safe-area-inset-top, 0px) - 22px)); padding-right: max(10px, env(safe-area-inset-bottom, 0px));
+    padding-left: max(14px, env(safe-area-inset-top, 0px)); padding-right: max(14px, env(safe-area-inset-bottom, 0px));
     padding-top: 10px; padding-bottom: 20px; }
   .app-credit { bottom: 3px; }
 }
@@ -308,7 +308,8 @@ button.chap-now:active { filter: brightness(.85); }
 .start-btn { border-radius: 999px; background: var(--lime); color: var(--dark); }
 .install-btn { border-radius: 999px; }
 .guide { border-radius: 24px; }
-.hint, .chap-now { height: 26px; line-height: 26px; padding-top: 0; padding-bottom: 0; flex: none; }
+.hint, .chap-now { height: 36px; line-height: 1.15; padding-top: 0; padding-bottom: 0; flex: none; display: flex; align-items: center; justify-content: center; white-space: normal; text-align: center; overflow: hidden; }
+.chap-now { font-size: 13px; border-radius: 18px; }
 .cards .unit { font-family: var(--font-body); letter-spacing: 0; }
 .balls.six { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8%; }
 .balls.six .ball { flex: none; width: min(54px, 28%); }
@@ -557,8 +558,10 @@ function pairPts(eater, fouler, n) {
 function ballsFor(pid) {
   const mode = MODES[S.mode], last = LAST_BALL[S.mode];
   const chapNs = chapsFor(pid).filter(c => c.n < last).map(c => c.n);
-  const ns = [...new Set(mode.balls.filter(b => b.n !== "Chấm").map(b => b.n).concat(chapNs))].sort((a, b) => a - b);
-  return ns.map(n => ({ n, pts: basePts(n), chap: chapNs.includes(n) })).concat(mode.balls.filter(b => b.n === "Chấm"));
+  // cân đối: hàng trên luôn là bi của mode, bi chấp xếp sau rồi tới bi chấm
+  const modeNs = mode.balls.filter(b => b.n !== "Chấm").map(b => b.n);
+  const extra = [...new Set(chapNs.filter(n => !modeNs.includes(n)))].sort((a, b) => a - b);
+  return modeNs.concat(extra).map(n => ({ n, pts: basePts(n), chap: chapNs.includes(n) })).concat(mode.balls.filter(b => b.n === "Chấm"));
 }
 function vanList() { let v = 1; return inModeAll().map(([h, i]) => { const r = [h, i, v]; if (!h.deleted && endsVan(h)) v++; return r; }); }
 const vanNow = () => inMode().filter(([h]) => endsVan(h)).length + 1;
@@ -619,7 +622,7 @@ function chapLine(p) {
   const cs = chapsFor(p.id);
   if (!cs.length) return el("div", { class: "hint", text: "Bấm bi " + p.name + " vừa ăn" });
   const half = cs.some(c => c.half);
-  const txt = cs.map(c => nameOf(c.giver) + " chấp số " + c.n).join(" · ") + (half ? " ⇄" : "");
+  const txt = (cs.length > 1 ? "Chấp: " + cs.map(c => nameOf(c.giver) + " " + c.n).join(" · ") : nameOf(cs[0].giver) + " chấp số " + cs[0].n) + (half ? " ⇄" : "");
   return el(half ? "button" : "div", { class: "chap-now", title: half ? "Chạm để đổi số chấp ,5" : txt, text: txt, onclick: half ? () => flipChap(p.id) : () => {} });
 }
 // chấp ,5: chạm để đổi qua lại X và X+1 (không còn đếm ván)
@@ -888,7 +891,14 @@ async function lockLandscape() {
 // đo đúng kích thước màn hình thật (iPhone hay tính sai vh/dvh), để app luôn phủ kín màn hình
 function fitScreen() {
   const r = document.documentElement.style;
-  r.setProperty("--sw", window.innerWidth + "px"); r.setProperty("--sh", window.innerHeight + "px");
+  let w = window.innerWidth, h = window.innerHeight;
+  // app cài ra màn hình chính: iPhone đôi khi báo innerHeight thiếu, dùng kích thước màn hình thật
+  const standalone = matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone === true;
+  if (standalone && screen.width && screen.height) {
+    const long = Math.max(screen.width, screen.height), short = Math.min(screen.width, screen.height);
+    if (h > w) { w = short; h = long; } else { w = long; h = short; }
+  }
+  r.setProperty("--sw", w + "px"); r.setProperty("--sh", h + "px");
 }
 fitScreen();
 window.addEventListener("resize", fitScreen);
