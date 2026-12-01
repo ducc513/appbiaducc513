@@ -237,7 +237,7 @@ button.chap-now:active { filter: brightness(.85); }
   html, body { overflow: hidden; }
   body { position: fixed; top: 0; left: 0; width: 100vh; width: var(--sh, 100dvh); height: var(--sw, 100vw); transform-origin: top left; transform: rotate(90deg) translateY(-100%); }
   .app { height: 100%;
-    padding-left: max(14px, env(safe-area-inset-top, 0px)); padding-right: max(14px, env(safe-area-inset-bottom, 0px));
+    padding-left: max(66px, calc(env(safe-area-inset-top, 0px) + 10px)); padding-right: max(14px, env(safe-area-inset-bottom, 0px));
     padding-top: 10px; padding-bottom: 20px; }
   .app-credit { bottom: 3px; }
 }
