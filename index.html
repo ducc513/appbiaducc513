@@ -35,6 +35,7 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
 html, body { height: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px;
   overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: manipulation;
@@ -237,7 +238,7 @@ button.chap-now:active { filter: brightness(.85); }
   html, body { overflow: hidden; }
   body { position: fixed; top: 0; left: 0; width: 100vh; width: var(--sh, 100dvh); height: var(--sw, 100vw); transform-origin: top left; transform: rotate(90deg) translateY(-100%); }
   .app { height: 100%;
-    padding-left: max(66px, calc(env(safe-area-inset-top, 0px) + 10px)); padding-right: max(14px, env(safe-area-inset-bottom, 0px));
+    padding-left: max(66px, calc(env(safe-area-inset-top, 0px) + 10px)); padding-right: 10px;
     padding-top: 10px; padding-bottom: 20px; }
   .app-credit { bottom: 3px; }
 }
@@ -363,7 +364,7 @@ button.chap-now:active { filter: brightness(.85); }
   <div class="foot" id="foot" hidden>
     <button class="go" id="laGo">Ghi ván</button>
   </div>
-  <div class="app-credit">Created by <b>ducc.513</b> · v22</div>
+  <div class="app-credit">Created by <b>ducc.513</b> · v23</div>
 </div>
 
 <div class="sheet-bg" id="whoSheet" hidden>
