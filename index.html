@@ -363,7 +363,7 @@ button.chap-now:active { filter: brightness(.85); }
   <div class="foot" id="foot" hidden>
     <button class="go" id="laGo">Ghi ván</button>
   </div>
-  <div class="app-credit">Created by <b>ducc.513</b></div>
+  <div class="app-credit">Created by <b>ducc.513</b> · v22</div>
 </div>
 
 <div class="sheet-bg" id="whoSheet" hidden>
@@ -963,7 +963,7 @@ render();
   timer = setTimeout(step, reduce ? 0 : 450);
 })();
 
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
 </script>
 
 </body>
