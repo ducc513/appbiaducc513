@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Sổ điểm bi-a</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&family=Chakra+Petch:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&family=Inter+Tight:wght@600;700;800&display=swap">
 <style>
 /* Layout: app ngang toàn màn hình. Thanh mode mỏng ở trên, bên dưới mỗi người chơi một khung màu to như bảng điểm cạnh bàn. Một giao diện tối cố định. */
 :root {
@@ -242,6 +242,77 @@ button.chap-now:active { filter: brightness(.85); }
   .app-credit { bottom: 3px; }
 }
 @keyframes turn { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+
+/* ===== Giao diện mới: nền đen, khung màu pastel gradient, số điểm đen thật to, nút dạng viên thuốc ===== */
+:root {
+  --bg: #000; --bar: #161616; --ink: #f6f6f4; --muted: #9b9b98; --line: #2b2b2b;
+  --brass: #e6f65a; --lime: #e6f65a; --dark: #0b0b0b;
+  --p1: #9fe8c8; --g1: #e0f35c;
+  --p2: #a9cff7; --g2: #e4f4ff;
+  --p3: #ffb9a3; --g3: #ffe58c;
+  --p4: #cbb8ff; --g4: #f5d0ff;
+  --p5: #f3ee82; --g5: #fffbd6;
+  --p6: #8fe3df; --g6: #d2f7a8;
+  --font-display: "Inter Tight", "Be Vietnam Pro", system-ui, sans-serif;
+}
+/* thanh trên */
+.seg { border-radius: 999px; padding: 4px; background: var(--bar); }
+.seg button { border-radius: 999px; }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--dark); }
+.tool { border-radius: 999px; background: var(--bar); }
+.tool.dice, .tool.icon { border-radius: 50%; }
+.tool.dice { color: var(--lime); }
+.tool#openChap.on { background: var(--lime); color: var(--dark); }
+.danger { background: #3a1512 !important; color: #ffb3a8; }
+/* khung người chơi */
+.panel { border-radius: 30px; color: var(--dark); box-shadow: none;
+  background: radial-gradient(120% 75% at 50% 62%, var(--pg) 0%, var(--pc) 62%); }
+.panel.lead { box-shadow: 0 0 0 3px var(--lime), 0 0 30px rgba(230,246,90,.25); }
+.pname { font-family: var(--font-display); font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
+.big { font-family: var(--font-display); font-weight: 800; letter-spacing: -.05em; color: var(--dark); }
+.hint { color: var(--dark); opacity: .55; }
+.ball { box-shadow: 0 6px 14px rgba(0,0,0,.22); }
+.chap-now { background: var(--dark); color: var(--lime); border-radius: 999px; padding: 3px 10px; }
+.ptot { background: rgba(0,0,0,.08); border-radius: 999px; }
+.pv { color: var(--dark); }
+.pm { background: rgba(0,0,0,.08); border-radius: 50%; aspect-ratio: 1; height: auto; width: 100%; max-width: 64px; justify-self: center; }
+.pm:active, .tg:active { background: rgba(0,0,0,.18); }
+.tg { background: rgba(0,0,0,.08); border-radius: 999px; }
+.tg[aria-pressed="true"] { background: var(--dark); color: var(--lime); }
+.win { background: var(--dark); color: #fff; border-radius: 999px; }
+.win.lo10 { background: #fff; color: var(--dark); }
+.win:active { background: #333; }
+.winner-tag { color: var(--dark); }
+.go { background: var(--lime); color: var(--dark); border-radius: 999px; font-family: var(--font-display); }
+.foot .tg { background: var(--bar); color: var(--ink); }
+/* bảng bật lên */
+.sheet-bg { background: rgba(0,0,0,.7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.sheet { background: #121212; border-radius: 30px; padding: 20px; border: 1px solid #222; }
+.sheet h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.01em; }
+.who button { border-radius: 22px; color: var(--dark); background: radial-gradient(120% 120% at 50% 80%, var(--pg, #333) 0%, var(--pc, var(--line)) 70%); }
+.who button.all { background: #fff; color: var(--dark); }
+.sheet .close { border-radius: 999px; background: #232323; }
+.chap-pairs button { border-radius: 20px; background: #1d1d1d; }
+.chap-pairs button.on { background: rgba(230,246,90,.14); }
+.chap-pairs button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--lime); }
+.chap-dir button { border-radius: 999px; background: #1d1d1d; }
+.chap-dir button[aria-pressed="true"], .chap-grid button[aria-pressed="true"] { background: var(--lime); color: var(--dark); }
+.chap-grid button { border-radius: 18px; background: #1d1d1d; }
+.chap-grid button.half { background: #171717; }
+.chap-grid button[aria-pressed="true"] { background: var(--lime); color: var(--dark); }
+.hitem button, .pedit button { border-radius: 999px; }
+.pedit input { border-radius: 999px; padding: 0 18px; }
+.rand-name { border-radius: 26px; color: var(--dark); }
+.rand-go { background: var(--lime) !important; color: var(--dark); }
+.toast { background: #fff; color: var(--dark); border-radius: 999px; padding: 10px 20px; }
+.start-btn { border-radius: 999px; background: var(--lime); color: var(--dark); }
+.install-btn { border-radius: 999px; }
+.guide { border-radius: 24px; }
+.hint, .chap-now { height: 26px; line-height: 26px; padding-top: 0; padding-bottom: 0; flex: none; }
+.cards .unit { font-family: var(--font-body); letter-spacing: 0; }
+.balls.six { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8%; }
+.balls.six .ball { flex: none; width: min(54px, 28%); }
+.balls { align-items: center; }
 </style>
 </head>
 <body>
@@ -435,6 +506,7 @@ let rows = {}, winner = null, x2 = false, pending = null;
 const $ = id => document.getElementById(id);
 const nameOf = id => (S.players.find(p => p.id === id) || { name: "?" }).name;
 const colorOf = p => "var(" + PC[p.c % PC.length] + ")";
+const tint = p => "--pc:" + colorOf(p) + ";--pg:var(--g" + (p.c % PC.length + 1) + ")";
 const fmt = n => (n > 0 ? "+" : "") + n;
 const isLa = () => S.mode === "la";
 
@@ -529,11 +601,13 @@ function renderDen() {
   const t = totals();
   const max = Math.max(...Object.values(t));
   const mode = MODES[S.mode];
-  $("panels").replaceChildren(...S.players.map(p => el("div", { class: "panel" + (t[p.id] === max && max > 0 ? " lead" : ""), style: "--pc:" + colorOf(p) }, [
+  // cân đối: mọi khung dùng chung một kiểu xếp bi, bi to bằng nhau
+  const maxBalls = Math.max(...S.players.map(p => ballsFor(p.id).length));
+  $("panels").replaceChildren(...S.players.map(p => el("div", { class: "panel" + (t[p.id] === max && max > 0 ? " lead" : ""), style: tint(p) }, [
     el("div", { class: "ph" }, [el("span", { class: "pname", text: p.name }),
     ]),
     el("div", { class: "big", text: fmt(t[p.id]) }),
-    el("div", { class: "balls" + (ballsFor(p.id).length > 4 ? " six" : ballsFor(p.id).length === 3 ? " four three" : " four") }, ballsFor(p.id).map(b => el("button", {
+    el("div", { class: "balls" + (maxBalls > 4 ? " six" : ballsFor(p.id).length === 3 ? " four three" : " four") }, ballsFor(p.id).map(b => el("button", {
       class: "ball" + (b.n === 9 || b.n === 10 ? " stripe" : "") + (b.n === "Chấm" ? " cham" : "") + (b.chap ? " chapball" : ""), style: "background:" + BALL_COLOR[b.n],
       "aria-label": p.name + " ăn " + ballName(b.n) + (b.chap ? ", bi chấp" : ""),
       onclick: () => askWho(p.id, b)
@@ -595,7 +669,7 @@ function renderLa() {
         ])
       );
     }
-    return el("div", { class: "panel la", style: "--pc:" + colorOf(p) }, kids);
+    return el("div", { class: "panel la", style: tint(p) }, kids);
   }));
   // el() sets disabled="" even when null; clean up
   document.querySelectorAll('.pm[disabled="null"]').forEach(b => b.removeAttribute("disabled"));
@@ -611,7 +685,7 @@ function askWho(eater, ball) {
   $("whoTitle").textContent = nameOf(eater) + " ăn " + ballName(ball.n) + " của ai?";
   const btn = (attrs, label, pts, on) => { const b = el("button", attrs, [document.createTextNode(label), el("small", { text: pts ? pts + " điểm" : "không tính" })]); b.onclick = on; if (!pts) b.disabled = true; return b; };
   const list = [btn({ class: "all" }, "Cả bàn", total, () => commitDen(null))]
-    .concat(others.map(p => { const c = chapOf(p.id, eater) || chapOf(eater, p.id); return btn({ style: "--pc:" + colorOf(p) }, "Của " + p.name + (c ? " (chấp " + c.n + ")" : ""), pairPts(eater, p.id, ball.n), () => commitDen(p.id)); }));
+    .concat(others.map(p => { const c = chapOf(p.id, eater) || chapOf(eater, p.id); return btn({ style: tint(p) }, "Của " + p.name + (c ? " (chấp " + c.n + ")" : ""), pairPts(eater, p.id, ball.n), () => commitDen(p.id)); }));
   $("whoList").replaceChildren(...list);
   $("whoSheet").hidden = false;
 }
@@ -633,7 +707,7 @@ function commitDen(fouler) {
 /* ---------- bài lá: ăn lỗ 10 của ai, tính ngay ---------- */
 function askLo10(eater) {
   $("whoTitle").textContent = nameOf(eater) + " ăn lỗ 10 (" + LA.lo10 + " điểm) của ai?";
-  $("whoList").replaceChildren(...S.players.filter(p => p.id !== eater).map(p => el("button", { style: "--pc:" + colorOf(p), text: "Của " + p.name, onclick: () => commitLo10(eater, p.id) })));
+  $("whoList").replaceChildren(...S.players.filter(p => p.id !== eater).map(p => el("button", { style: tint(p), text: "Của " + p.name, onclick: () => commitLo10(eater, p.id) })));
   $("whoSheet").hidden = false;
 }
 function commitLo10(eater, fouler) {
