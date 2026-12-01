@@ -95,6 +95,18 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--brass); out
 .balls.four { display: grid; grid-template-columns: 1fr 1fr; justify-items: center; gap: 14px 18px; }
 .balls.four .ball { width: min(64px, 100%); }
 .hint { text-align: center; font-size: 12px; opacity: .75; }
+/* chấp số */
+.chap-btn { flex: none; height: 34px; padding: 0 12px; border-radius: 10px; background: rgba(0,0,0,.28); font-weight: 700; font-size: 14px; white-space: nowrap; }
+.chap-btn.on { background: var(--brass); color: #1a1a1a; }
+.chap-now { text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 14px; line-height: 18px; color: #1a1a1a; background: var(--brass); border-radius: 8px; padding: 1px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; }
+.chap-now small { font-family: var(--font-body); font-size: 11px; font-weight: 600; opacity: .8; margin-left: 4px; }
+.ball.chapball { box-shadow: 0 0 0 3px var(--brass), 0 0 0 6px rgba(0,0,0,.35); }
+.chap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
+.chap-grid button { height: 56px; border-radius: 12px; background: var(--line); font-family: var(--font-display); font-weight: 700; font-size: 20px; font-variant-numeric: tabular-nums; }
+.chap-grid button.half { background: rgba(255,255,255,.07); font-size: 18px; }
+.chap-grid button[aria-pressed="true"] { background: var(--brass); color: #1a1a1a; }
+.chap-help { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.chap-help b { color: var(--ink); }
 
 /* bài lá controls */
 .cards { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; flex: 1; min-height: 0; }
@@ -267,6 +279,18 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--brass); out
   </div>
 </div>
 
+<div class="sheet-bg" id="chapSheet" hidden>
+  <div class="sheet">
+    <h2 id="chapTitle">Chấp số</h2>
+    <div class="chap-grid" id="chapGrid"></div>
+    <p class="chap-help" id="chapHelp"></p>
+    <div class="row2">
+      <button class="close" id="chapNone">Bỏ chấp</button>
+      <button class="close" id="chapClose">Đóng</button>
+    </div>
+  </div>
+</div>
+
 <div class="sheet-bg" id="histSheet" hidden>
   <div class="sheet">
     <h2 id="histTitle">Lịch sử</h2>
@@ -322,9 +346,12 @@ const MODES = {
   "369": { label: "3-6-9", balls: [{ n: 3, pts: 1 }, { n: 6, pts: 2 }, { n: 9, pts: 3 }, { n: "Chấm", pts: 12 }] },
   "4710": { label: "4-7-10", balls: [{ n: 4, pts: 1 }, { n: 7, pts: 2 }, { n: 10, pts: 3 }, { n: "Chấm", pts: 12 }] }
 };
-const BALL_COLOR = { 3: "#c8282e", 4: "#4b2a86", 5: "#e8761b", 6: "#1e7a3c", 7: "#7a1f24", 9: "#f2c21b", 10: "#1f4fb0", "Chấm": "#f4f1e8" };
+const BALL_COLOR = { 1: "#f2c21b", 2: "#1f4fb0", 8: "#151515", 3: "#c8282e", 4: "#4b2a86", 5: "#e8761b", 6: "#1e7a3c", 7: "#7a1f24", 9: "#f2c21b", 10: "#1f4fb0", "Chấm": "#f4f1e8" };
 // bi kết thúc ván ở mỗi mode đền
 const LAST_BALL = { "59": 9, "369": 9, "4710": 10 };
+const lastPts = m => MODES[m].balls.find(b => b.n === LAST_BALL[m]).pts;
+// chấp số: 1, 1.5, 2 ... 9. Viết kiểu Việt: 7,5
+const fmtChap = x => String(x).replace(".", ",");
 const ballName = n => n === "Chấm" ? "bi chấm" : "bi " + n;
 const LA = { perCard: 1, chay: 10, seo: 10, cards: 8, lo10: 2 };
 const PC = ["--p1", "--p2", "--p3", "--p4", "--p5", "--p6"];
@@ -400,7 +427,25 @@ function el(tag, attrs = {}, kids = []) {
 // mỗi chế độ (Đền 5-9, Đền 3-6-9, Bài lá) có điểm và lịch sử riêng
 const modeOf = h => h.type === "la" ? "la" : h.mode;
 // ván kết thúc khi: đền ăn bi 9, bài lá bấm Ghi ván
-const endsVan = h => h.type === "la" ? !h.lo10 : h.ball === (LAST_BALL[h.mode] || 9);
+const endsVan = h => h.type === "la" ? !h.lo10 : h.end != null ? h.end : h.ball === (LAST_BALL[h.mode] || 9);
+
+/* ---------- chấp số ----------
+   Chấp số N: với người được chấp, con N tính như bi cuối (điểm của bi 9, hoặc bi 10 ở mode 4-7-10), ăn con N là hết ván.
+   Các bi nhỏ hơn N giữ điểm cũ, bi cuối thật không còn là bi ăn tiền của người đó.
+   Chấp X,5: luân phiên theo ván. Ván bắt đầu chấp là số X, ván sau X+1, rồi lại X, X+1... */
+function chapOf(pid, mode = S.mode) {
+  const c = S.chap && S.chap[mode] && S.chap[mode][pid];
+  if (!c) return null;
+  const base = Math.floor(c.x), half = c.x % 1 !== 0;
+  const flip = half ? (((vanNow() - c.from) % 2) + 2) % 2 : 0;
+  return { x: c.x, n: base + flip, next: half ? base + 1 - flip : base, half };
+}
+function ballsFor(pid) {
+  const mode = MODES[S.mode], last = LAST_BALL[S.mode], c = chapOf(pid);
+  if (!c || c.n >= last) return mode.balls;
+  return mode.balls.filter(b => b.n !== "Chấm" && b.n < c.n)
+    .concat([{ n: c.n, pts: lastPts(S.mode), chap: c.x }], mode.balls.filter(b => b.n === "Chấm"));
+}
 function vanList() { let v = 1; return inModeAll().map(([h, i]) => { const r = [h, i, v]; if (!h.deleted && endsVan(h)) v++; return r; }); }
 const vanNow = () => inMode().filter(([h]) => endsVan(h)).length + 1;
 // lượt đã xóa vẫn giữ trong lịch sử (hiện dòng đỏ) nhưng không tính điểm
@@ -442,15 +487,22 @@ function renderDen() {
   const max = Math.max(...Object.values(t));
   const mode = MODES[S.mode];
   $("panels").replaceChildren(...S.players.map(p => el("div", { class: "panel" + (t[p.id] === max && max > 0 ? " lead" : ""), style: "--pc:" + colorOf(p) }, [
-    el("div", { class: "ph" }, [el("span", { class: "pname", text: p.name })]),
+    el("div", { class: "ph" }, [el("span", { class: "pname", text: p.name }),
+      el("button", { class: "chap-btn" + (chapOf(p.id) ? " on" : ""), "aria-label": "Chấp số cho " + p.name, text: chapOf(p.id) ? "Chấp " + fmtChap(chapOf(p.id).x) : "Chấp", onclick: () => openChap(p.id) })]),
     el("div", { class: "big", text: fmt(t[p.id]) }),
-    el("div", { class: "balls" + (mode.balls.length > 3 ? " four" : "") }, mode.balls.map(b => el("button", {
-      class: "ball" + (b.n === 9 || b.n === 10 ? " stripe" : "") + (b.n === "Chấm" ? " cham" : ""), style: "background:" + BALL_COLOR[b.n],
-      "aria-label": p.name + " ăn " + ballName(b.n) + ", " + b.pts + " điểm",
+    el("div", { class: "balls" + (ballsFor(p.id).length > 3 ? " four" : "") }, ballsFor(p.id).map(b => el("button", {
+      class: "ball" + (b.n === 9 || b.n === 10 ? " stripe" : "") + (b.n === "Chấm" ? " cham" : "") + (b.chap ? " chapball" : ""), style: "background:" + BALL_COLOR[b.n],
+      "aria-label": p.name + " ăn " + ballName(b.n) + ", " + b.pts + " điểm" + (b.chap ? ", bi chấp" : ""),
       onclick: () => askWho(p.id, b)
     }, [el("span", { class: "num", text: b.n === "Chấm" ? "12" : String(b.n) })]))),
-    el("div", { class: "hint", text: "Bấm bi " + p.name + " vừa ăn" })
+    chapLine(p)
   ])));
+}
+function chapLine(p) {
+  const c = chapOf(p.id);
+  if (!c) return el("div", { class: "hint", text: "Bấm bi " + p.name + " vừa ăn" });
+  return el("div", { class: "chap-now" }, [document.createTextNode("Chấp số " + c.n),
+    el("small", { text: c.half ? "· ván sau " + c.next : "· " + lastPts(S.mode) + " điểm" })]);
 }
 
 function renderLa() {
@@ -504,7 +556,7 @@ function renderLa() {
 /* ---------- đánh đền: chọn ăn của ai ---------- */
 function askWho(eater, ball) {
   pending = { eater, ball };
-  $("whoTitle").textContent = nameOf(eater) + " ăn " + ballName(ball.n) + " (" + ball.pts + " điểm) của ai?";
+  $("whoTitle").textContent = nameOf(eater) + " ăn " + ballName(ball.n) + (ball.chap ? " chấp" : "") + " (" + ball.pts + " điểm) của ai?";
   const list = [el("button", { class: "all", text: "Cả bàn", onclick: () => commitDen(null) })]
     .concat(S.players.filter(p => p.id !== eater).map(p => el("button", { style: "--pc:" + colorOf(p), text: "Của " + p.name, onclick: () => commitDen(p.id) })));
   $("whoList").replaceChildren(...list);
@@ -512,7 +564,8 @@ function askWho(eater, ball) {
 }
 function commitDen(fouler) {
   const { eater, ball } = pending;
-  const d = { type: "den", mode: S.mode, ball: ball.n, pts: ball.pts, eater, fouler };
+  const d = { type: "den", mode: S.mode, ball: ball.n, pts: ball.pts, eater, fouler, end: !!ball.chap || ball.n === LAST_BALL[S.mode] };
+  if (ball.chap) d.chap = ball.chap;
   d.delta = denCalc(S.players, d);
   S.history.push(d); save();
   $("whoSheet").hidden = true; pending = null;
@@ -556,9 +609,33 @@ $("openRand").onclick = () => { $("randSheet").hidden = false; spin(); };
 $("randGo").onclick = spin;
 $("randClose").onclick = () => { clearTimeout(randTimer); $("randSheet").hidden = true; };
 
+/* ---------- chọn chấp số ---------- */
+let chapFor = null;
+function openChap(pid) {
+  chapFor = pid;
+  const cur = chapOf(pid), lp = lastPts(S.mode), lb = LAST_BALL[S.mode];
+  $("chapTitle").textContent = nameOf(pid) + " được chấp số mấy? · Đền " + MODES[S.mode].label;
+  const xs = []; for (let x = 1; x <= 9; x += 0.5) xs.push(x);
+  $("chapGrid").replaceChildren(...xs.map(x => el("button", { class: x % 1 ? "half" : "", "aria-pressed": String(!!cur && cur.x === x), text: fmtChap(x), onclick: () => setChap(pid, x) })));
+  $("chapHelp").innerHTML = "<b>Chấp số 7:</b> với người này, con 7 tính như bi " + lb + " (" + lp + " điểm), ăn con 7 là hết ván.<br>" +
+    "<b>Chấp ,5 (vd 7,5):</b> chấp luân phiên theo ván. Ván này chấp số 7, ván sau chấp số 8, rồi lại 7, 8, 7... App tự đổi khi sang ván mới.";
+  $("chapSheet").hidden = false;
+}
+function setChap(pid, x) {
+  if (!S.chap) S.chap = {};
+  if (!S.chap[S.mode]) S.chap[S.mode] = {};
+  if (x == null) delete S.chap[S.mode][pid];
+  else S.chap[S.mode][pid] = { x, from: vanNow() };
+  save(); $("chapSheet").hidden = true; render();
+  const c = chapOf(pid);
+  toast(c ? nameOf(pid) + " được chấp " + fmtChap(x) + " · ván này số " + c.n : "Bỏ chấp cho " + nameOf(pid));
+}
+$("chapNone").onclick = () => setChap(chapFor, null);
+$("chapClose").onclick = () => { $("chapSheet").hidden = true; };
+
 /* ---------- sheets ---------- */
 function describe(h) {
-  if (h.type === "den") return (MODES[h.mode] ? MODES[h.mode].label : "Đền") + " · " + nameOf(h.eater) + " ăn " + ballName(h.ball) + " của " + (h.fouler != null ? nameOf(h.fouler) : "cả bàn");
+  if (h.type === "den") return (MODES[h.mode] ? MODES[h.mode].label : "Đền") + " · " + nameOf(h.eater) + " ăn " + ballName(h.ball) + (h.chap ? " (chấp " + fmtChap(h.chap) + ")" : "") + " của " + (h.fouler != null ? nameOf(h.fouler) : "cả bàn");
   if (h.lo10) return "Bài lá · " + nameOf(h.eater) + " ăn lỗ 10 của " + nameOf(h.fouler);
   return "Bài lá · " + nameOf(h.winner) + " về nhất" + (h.x2 ? " lỗ 10 ×2" : "");
 }
@@ -641,6 +718,7 @@ $("pinForm").addEventListener("submit", e => {
   }
   S.history = S.history.filter(h => modeOf(h) !== S.mode);
   if (S.mode === "la") { rows = {}; winner = null; }
+  if (S.chap && S.chap[S.mode]) Object.values(S.chap[S.mode]).forEach(c => c.from = 1);
   save();
   $("pinSheet").hidden = true; render(); toast("Đã xóa điểm " + modeName());
 });
