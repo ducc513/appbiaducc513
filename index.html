@@ -102,11 +102,11 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--brass); out
 
 /* balls */
 .balls { display: flex; gap: 16px; justify-content: center; }
-.ball { flex: 1; max-width: 76px; aspect-ratio: 1; border-radius: 50%; position: relative; display: grid; place-items: center; overflow: hidden;
+.ball { flex: 1; max-width: 76px; aspect-ratio: 1; border-radius: 50%; position: relative; display: grid; place-items: center; overflow: visible;
   box-shadow: inset -6px -9px 14px rgba(0,0,0,.32), 0 3px 6px rgba(0,0,0,.35); }
 .ball:active { transform: scale(.92); }
 .ball .num { position: relative; z-index: 2; width: 46%; aspect-ratio: 1; border-radius: 50%; background: #fff; color: #111; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: clamp(13px, 4vh, 20px); }
-.ball.stripe::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#fff 0 22%, transparent 22% 78%, #fff 78%); z-index: 1; }
+.ball.stripe::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(#fff 0 22%, transparent 22% 78%, #fff 78%); z-index: 1; }
 .ball.cham .num { background: #c8282e; color: #fff; width: 40%; font-size: clamp(11px, 3.2vh, 16px); }
 .balls.four { display: grid; grid-template-columns: 1fr 1fr; justify-items: center; gap: 14px 18px; }
 .balls.four .ball { width: min(64px, 100%); }
@@ -123,6 +123,12 @@ button.chap-now:active { filter: brightness(.85); }
 .balls.six { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; gap: 10px 10px; }
 .balls.six .ball { width: min(58px, 100%); }
 .ball.chapball { box-shadow: 0 0 0 3px var(--brass), 0 0 0 6px rgba(0,0,0,.35); }
+/* phá chết: bi chết mờ + dấu ✕, bi được dồn điểm có nhãn điểm mới */
+.ball.dead { opacity: .35; filter: grayscale(.8); }
+.ball.dead::after { content: "✕"; position: absolute; inset: 0; display: grid; place-items: center; z-index: 3; color: #e23; font-weight: 900; font-size: clamp(26px, 8vh, 44px); }
+.ball .bonus { position: absolute; z-index: 3; right: -10px; top: -6px; box-shadow: 0 2px 6px rgba(0,0,0,.35); background: #e23; color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 11px; line-height: 15px; padding: 0 5px; border-radius: 6px; white-space: nowrap; }
+.ball.boosted { box-shadow: 0 0 0 3px #e23, 0 0 0 6px rgba(0,0,0,.35); }
+.tool#openDead.on { background: #e23; color: #fff; }
 .chap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
 .chap-grid button { height: 56px; border-radius: 12px; background: var(--line); font-family: var(--font-display); font-weight: 700; font-size: 20px; font-variant-numeric: tabular-nums; }
 .chap-grid button.half { background: rgba(255,255,255,.07); font-size: 18px; }
@@ -331,6 +337,12 @@ body { font-family: var(--font-body); }
 .balls.six { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8%; }
 .balls.six .ball { flex: none; width: min(54px, 28%); }
 .balls { align-items: center; }
+/* màn hình nhỏ: thanh trên thêm nút Phá chết vẫn vừa */
+@media (max-width: 760px) {
+  .seg button { padding: 0 7px; font-size: 13px; }
+  .tool { padding: 0 9px; font-size: 12px; }
+  .tool.dice, .tool.icon { width: 38px; }
+}
 </style>
 </head>
 <body>
@@ -370,6 +382,7 @@ body { font-family: var(--font-body); }
       <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="1.7" fill="currentColor"/><circle cx="16" cy="8" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="8" cy="16" r="1.7" fill="currentColor"/><circle cx="16" cy="16" r="1.7" fill="currentColor"/></svg>
     </button>
     <button class="tool" id="openChap">Chấp</button>
+    <button class="tool" id="openDead">Phá chết</button>
     <button class="tool" id="openHist">Lịch sử</button>
     <button class="tool" id="openPlayers">Người chơi</button>
     <button class="tool danger" id="openReset">Reset</button>
@@ -380,7 +393,7 @@ body { font-family: var(--font-body); }
   <div class="foot" id="foot" hidden>
     <button class="go" id="laGo">Ghi ván</button>
   </div>
-  <div class="app-credit">Created by <b>ducc.513</b> · v24</div>
+  <div class="app-credit">Created by <b>ducc.513</b> · v26</div>
 </div>
 
 <div class="sheet-bg" id="whoSheet" hidden>
@@ -563,14 +576,75 @@ function chapView(c) {
 function chapOf(giver, receiver) { const c = chapList().find(c => c.giver === giver && c.receiver === receiver); return c ? chapView(c) : null; }
 const chapsFor = receiver => chapList().filter(c => c.receiver === receiver).map(chapView);
 const basePts = n => { const b = MODES[S.mode].balls.find(b => b.n === n); return b ? b.pts : 0; };
-// điểm khi eater ăn bi n của fouler
-function pairPts(eater, fouler, n) {
-  if (n === "Chấm") return basePts(n);
-  const c = chapOf(fouler, eater), last = LAST_BALL[S.mode];
-  if (!c || c.n >= last) return basePts(n);
-  if (n === c.n) return lastPts(S.mode);
-  return n < c.n ? basePts(n) : 0;
+/* ---------- phá chết ----------
+   Bi có điểm vào lỗ lúc phá = chết: ván đó không ăn được nữa, điểm của nó dồn sang bi có điểm kế tiếp còn trên bàn.
+   Nhiều con chết liền nhau thì dồn hết vào con kế tiếp. Vd 3-6-9 có chấp 7: con 6 (2 điểm) chết thì con 7 = 2 + 3 = 5.
+   Sang ván mới (có người ăn bi cuối) thì về bình thường. Mỗi lần phá chết ghi một dòng lịch sử (hoàn tác được). */
+function deadNow() {
+  const out = [];
+  inMode().forEach(([h]) => { if (h.dead != null) { if (!out.includes(h.dead)) out.push(h.dead); } else if (endsVan(h)) out.length = 0; });
+  return out;
 }
+// dãy bi có điểm giữa người ăn và người bị ăn (không kể bi chấm), theo thứ tự trên bàn
+function pairSeq(eater, fouler) {
+  const last = LAST_BALL[S.mode], seq = MODES[S.mode].balls.filter(b => b.n !== "Chấm").map(b => ({ n: b.n, pts: b.pts }));
+  const c = fouler != null ? chapOf(fouler, eater) : null;
+  if (!c || c.n >= last) return seq;
+  const out = seq.filter(b => b.n < c.n).concat({ n: c.n, pts: lastPts(S.mode) });
+  // con chấp chết thì điểm dồn sang bi cuối thật
+  if (deadNow().includes(c.n)) out.push({ n: last, pts: lastPts(S.mode) });
+  return out;
+}
+// điểm khi eater ăn bi n của fouler (fouler null = không chấp), kèm các con chết dồn vào
+function ptsInfo(eater, fouler, n) {
+  if (n === "Chấm") return { pts: basePts(n), from: [] };
+  const dead = deadNow(), seq = pairSeq(eater, fouler), i = seq.findIndex(b => b.n === n);
+  if (i < 0 || dead.includes(n)) return { pts: 0, from: [] };
+  let pts = seq[i].pts; const from = [];
+  for (let k = i - 1; k >= 0 && dead.includes(seq[k].n); k--) { pts += seq[k].pts; from.unshift(seq[k].n); }
+  return { pts, from };
+}
+const pairPts = (eater, fouler, n) => ptsInfo(eater, fouler, n).pts;
+// các con có thể phá chết: bi có điểm của mode (trừ bi cuối) và các con chấp đang dùng
+function deadChoices() {
+  const last = LAST_BALL[S.mode];
+  const ns = MODES[S.mode].balls.filter(b => b.n !== "Chấm" && b.n !== last).map(b => b.n);
+  chapList().map(chapView).forEach(c => { if (c.n < last && !ns.includes(c.n)) ns.push(c.n); });
+  return ns.sort((a, b) => a - b);
+}
+// con kế tiếp nhận điểm khi n chết (trường hợp đánh đồng)
+function nextAlive(n, dead) {
+  const seq = MODES[S.mode].balls.filter(b => b.n !== "Chấm").map(b => b.n);
+  return seq.find(x => x > n && !dead.includes(x));
+}
+function openDead() {
+  const dead = deadNow();
+  $("whoTitle").textContent = "Phá chết con nào? (" + MODES[S.mode].label + ")";
+  $("whoList").replaceChildren(...deadChoices().map(n => {
+    const isDead = dead.includes(n), to = nextAlive(n, dead.concat(n));
+    const b = el("button", { class: isDead ? "all" : "" }, [document.createTextNode((isDead ? "✕ " : "") + "Bi " + n),
+      el("small", { text: isDead ? "Đã chết · bấm để bỏ" : to != null ? "Điểm dồn sang bi " + to : "Điểm dồn sang con kế" })]);
+    b.onclick = () => toggleDead(n);
+    return b;
+  }));
+  $("whoSheet").hidden = false;
+}
+function toggleDead(n) {
+  const row = inMode().filter(([h]) => h.dead === n).pop();
+  const dead = deadNow();
+  if (dead.includes(n) && row) { row[0].deleted = Date.now(); row[0].how = "bỏ phá chết"; save(); }
+  else {
+    const delta = {}; S.players.forEach(x => delta[x.id] = 0);
+    S.history.push({ type: "den", mode: S.mode, dead: n, delta }); save();
+  }
+  $("whoSheet").hidden = true;
+  render();
+  const now = deadNow();
+  if (!now.includes(n)) { toast("Bỏ phá chết bi " + n); return; }
+  const to = nextAlive(n, now);
+  toast("Bi " + n + " phá chết" + (to != null ? " · bi " + to + " = " + pairPts(null, null, to) + " điểm" : ""));
+}
+$("openDead").onclick = openDead;
 // bi trên khung người chơi: bi của mode + các con chấp người đó được hưởng
 function ballsFor(pid) {
   const mode = MODES[S.mode], last = LAST_BALL[S.mode];
@@ -578,7 +652,12 @@ function ballsFor(pid) {
   // cân đối: hàng trên luôn là bi của mode, bi chấp xếp sau rồi tới bi chấm
   const modeNs = mode.balls.filter(b => b.n !== "Chấm").map(b => b.n);
   const extra = [...new Set(chapNs.filter(n => !modeNs.includes(n)))].sort((a, b) => a - b);
-  return modeNs.concat(extra).map(n => ({ n, pts: basePts(n), chap: chapNs.includes(n) })).concat(mode.balls.filter(b => b.n === "Chấm"));
+  const dead = deadNow();
+  return modeNs.concat(extra).map(n => {
+    const chap = chapNs.includes(n), giver = chap ? chapsFor(pid).find(c => c.n === n).giver : null;
+    const info = ptsInfo(pid, giver, n);
+    return { n, pts: info.pts, chap, dead: dead.includes(n), boost: info.from.length ? info.pts : 0 };
+  }).concat(mode.balls.filter(b => b.n === "Chấm"));
 }
 function vanList() { let v = 1; return inModeAll().map(([h, i]) => { const r = [h, i, v]; if (!h.deleted && endsVan(h)) v++; return r; }); }
 const vanNow = () => inMode().filter(([h]) => endsVan(h)).length + 1;
@@ -614,6 +693,8 @@ function render() {
   $("foot").hidden = !isLa();
   $("openChap").hidden = isLa();
   $("openChap").classList.toggle("on", !isLa() && chapList().length > 0);
+  $("openDead").hidden = isLa();
+  $("openDead").classList.toggle("on", !isLa() && deadNow().length > 0);
   isLa() ? renderLa() : renderDen();
 }
 
@@ -628,10 +709,10 @@ function renderDen() {
     ]),
     el("div", { class: "big", text: fmt(t[p.id]) }),
     el("div", { class: "balls" + (maxBalls > 4 ? " six" : ballsFor(p.id).length === 3 ? " four three" : " four") }, ballsFor(p.id).map(b => el("button", {
-      class: "ball" + (b.n === 9 || b.n === 10 ? " stripe" : "") + (b.n === "Chấm" ? " cham" : "") + (b.chap ? " chapball" : ""), style: "background:" + BALL_COLOR[b.n],
-      "aria-label": p.name + " ăn " + ballName(b.n) + (b.chap ? ", bi chấp" : ""),
-      onclick: () => askWho(p.id, b)
-    }, [el("span", { class: "num", text: b.n === "Chấm" ? "12" : String(b.n) })]))),
+      class: "ball" + (b.n === 9 || b.n === 10 ? " stripe" : "") + (b.n === "Chấm" ? " cham" : "") + (b.chap ? " chapball" : "") + (b.dead ? " dead" : "") + (b.boost ? " boosted" : ""), style: "background:" + BALL_COLOR[b.n],
+      "aria-label": p.name + " ăn " + ballName(b.n) + (b.chap ? ", bi chấp" : "") + (b.dead ? ", đã phá chết" : "") + (b.boost ? ", " + b.boost + " điểm" : ""),
+      onclick: () => b.dead ? toast(ballName(b.n) + " đã phá chết ván này") : askWho(p.id, b)
+    }, [el("span", { class: "num", text: b.n === "Chấm" ? "12" : String(b.n) })].concat(b.boost && !b.dead ? [el("span", { class: "bonus", text: b.boost + "đ" })] : [])))),
     chapLine(p)
   ])));
 }
@@ -718,6 +799,8 @@ function commitDen(fouler) {
   d.delta = delta;
   const c = fouler != null && chapOf(fouler, eater);
   if (c && c.n === ball.n) d.chap = c.x;
+  const from = [...new Set((fouler != null ? [fouler] : S.players.filter(x => x.id !== eater).map(x => x.id)).flatMap(id => ptsInfo(eater, id, ball.n).from))];
+  if (from.length) d.don = from;
   S.history.push(d); save();
   $("whoSheet").hidden = true; pending = null;
   render();
@@ -799,7 +882,8 @@ $("chapClose").onclick = () => { $("chapSheet").hidden = true; };
 
 /* ---------- sheets ---------- */
 function describe(h) {
-  if (h.type === "den") return (MODES[h.mode] ? MODES[h.mode].label : "Đền") + " · " + nameOf(h.eater) + " ăn " + ballName(h.ball) + (h.chap ? " (chấp " + fmtChap(h.chap) + ")" : "") + (h.cong ? " (cộng bi)" : "") + " của " + (h.fouler != null ? nameOf(h.fouler) : "cả bàn");
+  if (h.dead != null) return (MODES[h.mode] ? MODES[h.mode].label : "Đền") + " · Phá chết bi " + h.dead + " (điểm dồn sang con kế)";
+  if (h.type === "den") return (MODES[h.mode] ? MODES[h.mode].label : "Đền") + " · " + nameOf(h.eater) + " ăn " + ballName(h.ball) + (h.chap ? " (chấp " + fmtChap(h.chap) + ")" : "") + (h.cong ? " (cộng bi)" : "") + (h.don ? " (dồn bi " + h.don.join(", ") + " phá chết)" : "") + " của " + (h.fouler != null ? nameOf(h.fouler) : "cả bàn");
   if (h.lo10) return "Bài lá · " + nameOf(h.eater) + " ăn lỗ 10 của " + nameOf(h.fouler);
   return "Bài lá · " + nameOf(h.winner) + " về nhất" + (h.x2 ? " lỗ 10 ×2" : "");
 }
