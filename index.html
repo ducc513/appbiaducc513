@@ -13,8 +13,6 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Sổ điểm bi-a</title>
 <style>
-/* latin */
-@font-face { font-family: 'Doto'; font-style: normal; font-weight: 700 900; font-display: swap; src: url(fonts/doto-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 /* vietnamese */
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/inter-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
 /* latin */
@@ -261,7 +259,7 @@ button.chap-now:active { filter: brightness(.85); }
   --p6: #8fe3df; --g6: #d2f7a8;
   --font-display: "Inter", system-ui, -apple-system, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, sans-serif;
-  --font-num: "Doto", "Inter", system-ui, sans-serif;
+  --font-num: "Inter", system-ui, -apple-system, sans-serif;
 }
 body { font-family: var(--font-body); }
 /* thanh trên */
@@ -385,13 +383,13 @@ body { font-family: var(--font-body); }
 .trow input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
 .trow input[type="color"]::-webkit-color-swatch { border: 2px solid rgba(255,255,255,.2); border-radius: 12px; }
 .tswatch { flex: none; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(120% 75% at 50% 62%, var(--pg) 0%, var(--pc) 62%); display: grid; place-items: center; font-weight: 800; color: var(--fg); font-size: 14px; }
-/* ===== phông: chữ Inter, số điểm kiểu chấm (Doto) như ảnh mẫu ===== */
+/* ===== phông: Inter cho cả chữ và số (số đậm, đều nhau, dễ đọc) ===== */
 body { font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; }
-.big, .ptot, .sum-table td.tot { font-family: var(--font-num); font-weight: 900; letter-spacing: 0; }
+.big, .ptot, .sum-table td.tot { font-family: var(--font-num); font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; font-feature-settings: "tnum", "cv11"; }
 .sheet > * { flex-shrink: 0; }
 #sessTheme { padding: 0 20px; height: 52px; }
 .plo { font-variant-numeric: tabular-nums; }
-.big { font-size: clamp(40px, 13vh, 100px); line-height: .9; }
+.big { font-size: clamp(42px, 13.5vh, 100px); line-height: .95; }
 .cards .big { font-size: clamp(34px, 11vh, 70px); }
 .ptot { font-size: clamp(22px, 7vh, 32px); }
 .ptot small, .plo small, .cards .unit { font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
@@ -418,6 +416,13 @@ body { background:
 @media (prefers-reduced-motion: reduce) { .sheet-bg:not([hidden]) .sheet { animation: none; } }
 button { transition: transform .12s ease, background-color .15s ease, opacity .15s ease; }
 .win:active, .tg:active, .tool:active, .who button:not(:disabled):active, .menu-list button:active, .close:active, .sess-new:active { transform: scale(.96); }
+.theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.theme-card { position: relative; border-radius: 22px; padding: 10px; display: flex; flex-direction: column; gap: 8px; text-align: left; background: var(--tb); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+.theme-card[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--lime); }
+.theme-card .tp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; height: 48px; }
+.theme-card .tp i { border-radius: 10px; box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
+.theme-card .tn { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-weight: 700; font-size: 14px; color: #fff; }
+.theme-card .ta { width: 18px; height: 18px; border-radius: 50%; flex: none; }
 .trow input[type="checkbox"] { width: 26px; height: 26px; accent-color: var(--lime); }
 
 .sinput { height: 52px; font: inherit; font-size: 17px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); user-select: text; width: 100%; }
@@ -470,7 +475,7 @@ button { transition: transform .12s ease, background-color .15s ease, opacity .1
   <div class="foot" id="foot" hidden>
     <button class="go" id="laGo">Ghi ván</button>
   </div>
-  <div class="app-credit">Created by <b>ducc.513</b> · v30</div>
+  <div class="app-credit">Created by <b>ducc.513</b> · v32</div>
 </div>
 
 <div class="sheet-bg" id="whoSheet" hidden>
@@ -594,15 +599,8 @@ button { transition: transform .12s ease, background-color .15s ease, opacity .1
 <div class="sheet-bg" id="themeSheet" hidden>
   <div class="sheet">
     <h2>Màu giao diện</h2>
-    <div class="theme-presets" id="themePresets"></div>
-    <div class="tgrp-h">Chung</div>
-    <div class="tgrp" id="themeBase"></div>
-    <div class="tgrp-h">Khung người chơi (màu viền · màu giữa)</div>
-    <div class="tgrp" id="themeSlots"></div>
-    <div class="row2">
-      <button class="close" id="themeDefault">Về mặc định</button>
-      <button class="close rand-go" id="themeClose">Xong</button>
-    </div>
+    <div class="theme-grid" id="themePresets"></div>
+    <button class="close rand-go" id="themeClose">Xong</button>
   </div>
 </div>
 
@@ -1140,10 +1138,17 @@ const THEMES = {
   "Mặc định": { bg: "#000000", bar: "#161616", acc: "#e6f65a", slots: [["#9fe8c8", "#e0f35c"], ["#a9cff7", "#e4f4ff"], ["#ffb9a3", "#ffe58c"], ["#cbb8ff", "#f5d0ff"], ["#f3ee82", "#fffbd6"], ["#8fe3df", "#d2f7a8"]] },
   "Tím hồng": { bg: "#0b0610", bar: "#1a1020", acc: "#ff9bdc", slots: [["#2a0f33", "#c04a9a"], ["#1a1446", "#5b4bd6"], ["#3a0d22", "#d0457a"], ["#0f2440", "#3f86d8"], ["#2c1838", "#9a5fd0"], ["#0e2b2e", "#2fa3a0"]] },
   "Tím xanh": { bg: "#000000", bar: "#13111f", acc: "#e9f24a", slots: [["#1b1080", "#6a5cff"], ["#0d2a7a", "#3fa0ff"], ["#3a1080", "#b05cff"], ["#102060", "#5f7dff"], ["#22105c", "#8a6bff"], ["#0b3a66", "#36c2ff"]] },
-  "Bàn xanh": { bg: "#06120d", bar: "#10231a", acc: "#f0b545", slots: [["#13503a", "#2f9b6d"], ["#173f7a", "#3a74c9"], ["#6a2030", "#b4485a"], ["#4b2a75", "#8a5bbd"], ["#7a3f12", "#c97a35"], ["#125a60", "#2aa0aa"]] }
+  "Bàn xanh": { bg: "#06120d", bar: "#10231a", acc: "#f0b545", slots: [["#13503a", "#2f9b6d"], ["#173f7a", "#3a74c9"], ["#6a2030", "#b4485a"], ["#4b2a75", "#8a5bbd"], ["#7a3f12", "#c97a35"], ["#125a60", "#2aa0aa"]] },
+  "Đại dương": { bg: "#020c14", bar: "#0b1c2a", acc: "#5ad8ff", slots: [["#0a3d5c", "#1fa2d6"], ["#0b2f6b", "#3a6fe0"], ["#07485a", "#18b6b0"], ["#1a2d6b", "#6a7fe8"], ["#0c4b70", "#38c6f0"], ["#123a4a", "#5fb8c8"]] },
+  "Hoàng hôn": { bg: "#120806", bar: "#22130e", acc: "#ffb347", slots: [["#ff9a6b", "#ffd29e"], ["#ff7a8a", "#ffc2c9"], ["#ffb347", "#ffe3a3"], ["#e8708f", "#ffc6d6"], ["#f28c5a", "#ffd0b0"], ["#d9a05b", "#ffe7b8"]] },
+  "Kẹo ngọt": { bg: "#0f0a0d", bar: "#1d1419", acc: "#ff8fc7", slots: [["#ffc2dc", "#fff0f6"], ["#c7d2ff", "#eef1ff"], ["#bdf2dc", "#effff7"], ["#ffe1a8", "#fff6e0"], ["#e0c8ff", "#f7efff"], ["#b8ecf5", "#ecfbff"]] },
+  "Đỏ đen": { bg: "#0a0405", bar: "#1a0d0f", acc: "#ff4d5a", slots: [["#5a0f16", "#d1323f"], ["#3a1a1e", "#8f4048"], ["#6b1f10", "#e0582f"], ["#401020", "#b0305a"], ["#2c2c30", "#6c6c74"], ["#5a2a0f", "#c86a2a"]] },
+  "Neon": { bg: "#05050a", bar: "#11111c", acc: "#39ff88", slots: [["#0c3a24", "#1ed67a"], ["#0d2b4a", "#2f9bff"], ["#3a0d3a", "#e040e0"], ["#3a2e05", "#f0c419"], ["#0b3a3a", "#19d6d0"], ["#3a0f1c", "#ff4f7a"]] },
+  "Trắng đen": { bg: "#000000", bar: "#141414", acc: "#ffffff", slots: [["#d9d9d9", "#ffffff"], ["#9a9a9a", "#d4d4d4"], ["#5a5a5a", "#9a9a9a"], ["#2e2e2e", "#6a6a6a"], ["#bfbfbf", "#efefef"], ["#757575", "#b5b5b5"]] }
 };
-const cloneTheme = t => ({ bg: t.bg, bar: t.bar, acc: t.acc, glass: t.glass !== false, slots: t.slots.map(x => x.slice()) });
-let TH = (() => { try { const t = JSON.parse(localStorage.getItem(TKEY)); if (t && t.slots && t.slots.length === 6) return cloneTheme(t); } catch (e) {} return cloneTheme(THEMES["Mặc định"]); })();
+// chỉ chọn bộ màu cho cả app (lưu tên bộ màu trên máy)
+let themeName = (() => { try { const t = JSON.parse(localStorage.getItem(TKEY)); if (t && THEMES[t.name]) return t.name; } catch (e) {} return "Mặc định"; })();
+let TH = THEMES[themeName];
 function lum(hex) {
   const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
   return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
@@ -1153,44 +1158,28 @@ function applyTheme() {
   r.setProperty("--bg", TH.bg); r.setProperty("--bar", TH.bar);
   r.setProperty("--lime", TH.acc); r.setProperty("--brass", TH.acc);
   r.setProperty("--acc-ink", lum(TH.acc) > .35 ? "#0b0b0b" : "#ffffff");
-  r.setProperty("--line", lum(TH.bar) > .3 ? "rgba(0,0,0,.14)" : "color-mix(in srgb, " + TH.bar + " 80%, #fff 12%)");
+  r.setProperty("--line", "color-mix(in srgb, " + TH.bar + " 80%, #fff 12%)");
   TH.slots.forEach(([c, g], i) => {
     const dark = (lum(c) * .6 + lum(g) * .4) < .3;
     r.setProperty("--p" + (i + 1), c); r.setProperty("--g" + (i + 1), g);
     r.setProperty("--f" + (i + 1), dark ? "#ffffff" : "#0b0b0b");
     r.setProperty("--s" + (i + 1), dark ? "rgba(255,255,255,.14)" : "rgba(0,0,0,.08)");
   });
-  document.body.classList.toggle("glass-on", TH.glass);
+  document.body.classList.add("glass-on");
   const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = TH.bg;
 }
-function saveTheme() { try { localStorage.setItem(TKEY, JSON.stringify(TH)); } catch (e) {} applyTheme(); render(); }
-function colorRow(label, get, set) {
-  const inp = el("input", { type: "color", "aria-label": label });
-  inp.value = get(); inp.addEventListener("input", () => { set(inp.value); saveTheme(); });
-  return inp;
+function setTheme(name) {
+  themeName = name; TH = THEMES[name];
+  try { localStorage.setItem(TKEY, JSON.stringify({ name })); } catch (e) {}
+  applyTheme(); render(); openTheme();
 }
 function openTheme() {
-  $("themePresets").replaceChildren(...Object.entries(THEMES).map(([name, t]) => el("button", { onclick: () => { const g = TH.glass; TH = cloneTheme(t); TH.glass = g; saveTheme(); openTheme(); } }, [
-    el("i", { style: "background:radial-gradient(circle at 50% 70%, " + t.slots[0][1] + ", " + t.slots[0][0] + " 70%);box-shadow:0 0 0 3px " + t.bg + ", 0 0 0 5px " + t.acc }), document.createTextNode(name)])));
-  const glass = el("input", { type: "checkbox", "aria-label": "Hiệu ứng kính" }); glass.checked = TH.glass;
-  glass.addEventListener("change", () => { TH.glass = glass.checked; saveTheme(); });
-  $("themeBase").replaceChildren(
-    el("label", { class: "trow" }, [el("span", { text: "Nền" }), colorRow("Màu nền", () => TH.bg, v => TH.bg = v)]),
-    el("label", { class: "trow" }, [el("span", { text: "Thanh & bảng" }), colorRow("Màu thanh và bảng", () => TH.bar, v => TH.bar = v)]),
-    el("label", { class: "trow" }, [el("span", { text: "Màu nhấn" }), colorRow("Màu nhấn", () => TH.acc, v => TH.acc = v)]),
-    el("label", { class: "trow" }, [el("span", { text: "Hiệu ứng kính" }), glass]));
-  const ps = (S || lastSession() || { players: [] }).players;
-  $("themeSlots").replaceChildren(...TH.slots.map((sl, i) => {
-    const who = ps.filter(p => p.c % PC.length === i).map(p => p.name).join(", ");
-    return el("div", { class: "trow" }, [
-      el("div", { class: "tswatch", style: tint({ c: i }), text: String(i + 1) }),
-      el("span", {}, [document.createTextNode(who || "Màu " + (i + 1)), ...(who ? [] : [el("small", { text: " · chưa ai dùng" })])]),
-      colorRow("Màu viền khung " + (i + 1), () => sl[0], v => sl[0] = v),
-      colorRow("Màu giữa khung " + (i + 1), () => sl[1], v => sl[1] = v)]);
-  }));
+  $("themePresets").replaceChildren(...Object.entries(THEMES).map(([name, t]) => el("button", { class: "theme-card", "aria-pressed": String(name === themeName), style: "--tb:" + t.bg, onclick: () => setTheme(name) }, [
+    el("div", { class: "tp" }, t.slots.slice(0, 3).map(([c, g]) => el("i", { style: "background:radial-gradient(120% 80% at 50% 70%, " + g + " 0%, " + c + " 70%)" }))),
+    el("div", { class: "tn" }, [document.createTextNode(name), el("span", { class: "ta", style: "background:" + t.acc })])
+  ])));
   $("themeSheet").hidden = false;
 }
-$("themeDefault").onclick = () => { TH = cloneTheme(THEMES["Mặc định"]); saveTheme(); openTheme(); };
 $("themeClose").onclick = () => { $("themeSheet").hidden = true; };
 $("sessTheme").onclick = openTheme;
 
