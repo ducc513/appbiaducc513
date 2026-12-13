@@ -425,6 +425,15 @@ button { transition: transform .12s ease, background-color .15s ease, opacity .1
 .theme-card .ta { width: 18px; height: 18px; border-radius: 50%; flex: none; }
 .trow input[type="checkbox"] { width: 26px; height: 26px; accent-color: var(--lime); }
 
+/* ===== nút kèm icon ===== */
+.ic { flex: none; }
+.tool .ic { width: 19px; height: 19px; }
+.menu-list button, .sess-new, #sessTheme, #sumBtns button { display: inline-flex; align-items: center; gap: 10px; }
+#sumBtns button { justify-content: center; }
+.sess-new .ic { width: 22px; height: 22px; stroke-width: 2.6; }
+@media (max-width: 700px) { #openSess span, #openChap span, #openHist span { display: none; } #openSess, #openChap, #openHist { width: 42px; padding: 0; justify-content: center; } }
+@media (max-width: 760px) { .tool { padding: 0 9px; gap: 5px; font-size: 13px; } .tool .ic { width: 17px; height: 17px; } .seg button { padding: 0 7px; } }
+
 .sinput { height: 52px; font: inherit; font-size: 17px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); user-select: text; width: 100%; }
 </style>
 </head>
@@ -464,9 +473,10 @@ button { transition: transform .12s ease, background-color .15s ease, opacity .1
     <button class="tool dice" id="openRand" aria-label="Random người phá" title="Random người phá">
       <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="1.7" fill="currentColor"/><circle cx="16" cy="8" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="8" cy="16" r="1.7" fill="currentColor"/><circle cx="16" cy="16" r="1.7" fill="currentColor"/></svg>
     </button>
-    <button class="tool" id="openChap">Chấp</button>
-    <button class="tool" id="openHist">Lịch sử</button>
-    <button class="tool end" id="openEnd">Kết thúc</button>
+    <button class="tool" id="openSess" data-ic="list"><span>Phiên</span></button>
+    <button class="tool" id="openChap" data-ic="scale"><span>Chấp</span></button>
+    <button class="tool" id="openHist" data-ic="clock"><span>Lịch sử</span></button>
+    <button class="tool end" id="openEnd" data-ic="flag"><span>Kết thúc</span></button>
     <button class="tool icon" id="openMenu" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   </div>
 
@@ -475,7 +485,7 @@ button { transition: transform .12s ease, background-color .15s ease, opacity .1
   <div class="foot" id="foot" hidden>
     <button class="go" id="laGo">Ghi ván</button>
   </div>
-  <div class="app-credit">Created by <b>ducc.513</b> · v32</div>
+  <div class="app-credit">Created by <b>ducc.513</b> · v35</div>
 </div>
 
 <div class="sheet-bg" id="whoSheet" hidden>
@@ -550,8 +560,8 @@ button { transition: transform .12s ease, background-color .15s ease, opacity .1
 <div class="sess" id="sessScr" hidden>
   <div class="sess-h">
     <h1>Các phiên chơi</h1>
-    <button class="tool" id="sessTheme">Màu</button>
-    <button class="sess-new" id="sessNew">+ Phiên mới</button>
+    <button class="tool" id="sessTheme" data-ic="palette"><span>Màu</span></button>
+    <button class="sess-new" id="sessNew" data-ic="plus"><span>Phiên mới</span></button>
   </div>
   <div class="sess-list" id="sessList"></div>
 </div>
@@ -586,11 +596,11 @@ button { transition: transform .12s ease, background-color .15s ease, opacity .1
   <div class="sheet" style="width:min(560px,100%)">
     <h2 id="menuTitle">Menu</h2>
     <div class="menu-list">
-      <button id="mPlayers">Người chơi</button>
-      <button id="mTheme">Màu giao diện</button>
-      <button id="mSess">Danh sách phiên</button>
-      <button id="mFull">Toàn màn hình</button>
-      <button class="danger" id="mReset">Reset điểm</button>
+      <button id="mPlayers" data-ic="users"><span>Người chơi</span></button>
+      <button id="mTheme" data-ic="palette"><span>Màu giao diện</span></button>
+      <button id="mSess" data-ic="list"><span>Danh sách phiên</span></button>
+      <button id="mFull" data-ic="expand"><span>Toàn màn hình</span></button>
+      <button class="danger" id="mReset" data-ic="trash"><span>Reset điểm</span></button>
     </div>
     <button class="close" id="menuClose">Đóng</button>
   </div>
@@ -1123,6 +1133,23 @@ async function keepAwake() { try { if (!lock && navigator.wakeLock) { lock = awa
 document.addEventListener("pointerdown", keepAwake);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") keepAwake(); });
 
+/* ---------- icon cho nút ---------- */
+const IC = {
+  list: '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+  scale: '<path d="M12 4v16M7 20h10M5 8h14"/><path d="M5 8l-3 6a3 3 0 0 0 6 0zM19 8l-3 6a3 3 0 0 0 6 0z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  palette: '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.8 0-1.3-1-1.6-1-2.7 0-1 .8-1.5 1.8-1.5H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="14.5" cy="7" r="1.2"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>',
+  expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  play: '<path d="M7 4.5v15l12-7.5z"/>'
+};
+const icSvg = k => '<svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + IC[k] + '</svg>';
+function withIc(b, k) { b.insertAdjacentHTML("afterbegin", icSvg(k)); return b; }
+document.querySelectorAll("[data-ic]").forEach(b => withIc(b, b.dataset.ic));
+
 /* ---------- toàn màn hình ---------- */
 const docEl = document.documentElement;
 const canFull = !!(docEl.requestFullscreen || docEl.webkitRequestFullscreen) && (document.fullscreenEnabled || document.webkitFullscreenEnabled);
@@ -1207,7 +1234,7 @@ function showSessions() {
       el("div", { class: "meta", text: fmtWhen(s.created) + (s.ended ? " · " + fmtDur(s.ended - s.created) : "") + " · " + sum.players.length + " người" + (sum.modes.length ? " · " + sum.modes.map(x => x.label).join(", ") : "") }),
       el("div", { class: "rank" }, ranked(sum).map(p => el("span", {}, [document.createTextNode(p.name + " "), el("b", { text: fmt(sum.grand[p.id]) })])))
     ]);
-  }) : [el("p", { class: "sess-empty", text: "Chưa có phiên nào. Bấm “+ Phiên mới” để bắt đầu." })]));
+  }) : [el("p", { class: "sess-empty", text: "Chưa có phiên nào. Bấm “Phiên mới” để bắt đầu." })]));
   $("sessScr").hidden = false;
 }
 function openSession(id) {
@@ -1256,8 +1283,8 @@ function openSummary(s, live) {
   $("sumTable").replaceChildren(el("thead", {}, [head]), el("tbody", {}, body));
   $("sumBtns").style.gridTemplateColumns = live ? "1fr 1fr" : "1fr";
   $("sumBtns").replaceChildren(...(live ? [
-    el("button", { class: "close", text: "Chơi tiếp", onclick: () => { $("sumSheet").hidden = true; } }),
-    el("button", { class: "close rand-go", text: "Kết thúc phiên", onclick: () => { $("sumSheet").hidden = true; openPin("end"); } })
+    withIc(el("button", { class: "close", text: "Chơi tiếp", onclick: () => { $("sumSheet").hidden = true; } }), "play"),
+    withIc(el("button", { class: "close rand-go", text: "Kết thúc phiên", onclick: () => { $("sumSheet").hidden = true; openPin("end"); } }), "flag")
   ] : [el("button", { class: "close", text: "Đóng", onclick: () => { $("sumSheet").hidden = true; } })]));
   $("sumSheet").hidden = false;
 }
@@ -1273,7 +1300,7 @@ $("openEnd").onclick = () => openSummary(S, true);
 /* ---------- menu ---------- */
 $("openMenu").onclick = () => {
   $("menuTitle").textContent = S.name;
-  $("mReset").textContent = "Reset điểm · " + modeName();
+  $("mReset").lastChild.textContent = "Reset điểm · " + modeName();
   $("mFull").hidden = !canFull;
   $("menuSheet").hidden = false;
 };
@@ -1281,6 +1308,7 @@ $("menuClose").onclick = () => { $("menuSheet").hidden = true; };
 $("mPlayers").onclick = () => { $("menuSheet").hidden = true; renderPlayers(); $("playerSheet").hidden = false; };
 $("mTheme").onclick = () => { $("menuSheet").hidden = true; openTheme(); };
 $("mSess").onclick = () => showSessions();
+$("openSess").onclick = () => showSessions();
 $("mReset").onclick = () => { $("menuSheet").hidden = true; openPin("reset"); };
 $("mFull").onclick = () => { $("menuSheet").hidden = true; toggleFull(); };
 
