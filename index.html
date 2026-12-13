@@ -13,21 +13,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Sổ điểm bi-a</title>
 <style>
-@font-face{font-family:'Lexend';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lexend-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
-@font-face{font-family:'Lexend';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lexend-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Lexend';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lexend-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Lexend';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/lexend-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
-@font-face{font-family:'Lexend';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/lexend-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Lexend';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/lexend-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Lexend';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/lexend-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
-@font-face{font-family:'Lexend';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/lexend-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Lexend';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/lexend-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Lexend';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/lexend-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
-@font-face{font-family:'Lexend';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/lexend-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Lexend';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/lexend-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Lexend';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/lexend-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
-@font-face{font-family:'Lexend';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/lexend-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Lexend';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/lexend-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* latin */
+@font-face { font-family: 'Doto'; font-style: normal; font-weight: 700 900; font-display: swap; src: url(fonts/doto-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* vietnamese */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/inter-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+/* latin */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/inter-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 /* Layout: app ngang toàn màn hình. Thanh mode mỏng ở trên, bên dưới mỗi người chơi một khung màu to như bảng điểm cạnh bàn. Một giao diện tối cố định. */
 :root {
@@ -268,8 +259,9 @@ button.chap-now:active { filter: brightness(.85); }
   --p4: #cbb8ff; --g4: #f5d0ff;
   --p5: #f3ee82; --g5: #fffbd6;
   --p6: #8fe3df; --g6: #d2f7a8;
-  --font-display: "Lexend", system-ui, sans-serif;
-  --font-body: "Lexend", system-ui, -apple-system, sans-serif;
+  --font-display: "Inter", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-num: "Doto", "Inter", system-ui, sans-serif;
 }
 body { font-family: var(--font-body); }
 /* thanh trên */
@@ -336,6 +328,99 @@ body { font-family: var(--font-body); }
 .balls.six { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8%; }
 .balls.six .ball { flex: none; width: min(54px, 28%); }
 .balls { align-items: center; }
+
+/* ===== màu tùy chỉnh: chữ trên khung tự đổi trắng/đen theo màu khung, chữ trên nút màu nhấn theo màu nhấn ===== */
+:root { --acc-ink: #0b0b0b; }
+.panel, .panel .big, .panel .hint, .panel .pv, .panel .winner-tag, .who button, .rand-name, .chap-who button { color: var(--fg, var(--dark)); }
+.panel .pm, .panel .tg:not([aria-pressed="true"]), .panel .ptot { background: var(--soft, rgba(0,0,0,.08)); }
+.tool#openChap.on, .chap-dir button[aria-pressed="true"], .chap-grid button[aria-pressed="true"], .go, .rand-go, .start-btn, .pts-pick button[aria-pressed="true"], .foot .tg[aria-pressed="true"], .chap-btn.on { color: var(--acc-ink) !important; }
+.sheet { background: var(--bar); }
+.sheet-bg { z-index: 55; }
+.toast { z-index: 70; }
+.tool.end { background: var(--lime); color: var(--acc-ink); font-weight: 700; }
+
+/* ===== danh sách phiên ===== */
+.sess { position: fixed; inset: 0; z-index: 45; background: var(--bg); overflow-y: auto; display: flex; flex-direction: column; gap: 16px;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) 40px max(18px, env(safe-area-inset-left, 0px)); }
+@media (orientation: portrait) { .sess { position: absolute; padding-left: max(66px, calc(env(safe-area-inset-top, 0px) + 10px)); } }
+.sess-h { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sess-h h1 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 26px; flex: 1; letter-spacing: -.01em; }
+.sess-new { height: 52px; padding: 0 24px; border-radius: 999px; background: var(--lime); color: var(--acc-ink); font-weight: 700; font-size: 17px; font-family: var(--font-display); }
+.sess-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.scard { text-align: left; background: var(--bar); border: 1px solid var(--line); border-radius: 24px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.scard:active { transform: scale(.98); }
+.scard.live { box-shadow: 0 0 0 2px var(--lime); border-color: transparent; }
+.scard .top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.scard .nm { font-family: var(--font-display); font-weight: 700; font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scard .st { flex: none; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--line); color: var(--muted); }
+.scard.live .st { background: var(--lime); color: var(--acc-ink); }
+.scard .meta { color: var(--muted); font-size: 13px; }
+.scard .rank { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.scard .rank b { font-weight: 700; }
+.sess-empty { color: var(--muted); font-size: 15px; }
+
+/* ===== bảng tổng kết ===== */
+.sum-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.sum-table th, .sum-table td { padding: 10px 6px; text-align: right; border-top: 1px solid var(--line); white-space: nowrap; }
+.sum-table th:first-child, .sum-table td:first-child { text-align: left; white-space: normal; }
+.sum-table thead th { color: var(--muted); font-size: 12px; font-weight: 600; border-top: 0; }
+.sum-table td.tot { font-family: var(--font-display); font-weight: 800; font-size: 20px; color: var(--lime); }
+.sum-table td:first-child { font-weight: 700; font-size: 16px; }
+.sum-rk { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; margin-right: 8px; font-size: 13px; color: var(--fg, var(--dark)); background: radial-gradient(120% 120% at 50% 80%, var(--pg, #333) 0%, var(--pc, var(--line)) 70%); }
+.sum-meta { color: var(--muted); font-size: 14px; margin: -4px 0 0; }
+
+/* ===== menu + màu ===== */
+.menu-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.menu-list button { height: 56px; border-radius: 999px; background: var(--line); font-weight: 700; font-size: 16px; padding: 0 20px; text-align: left; }
+.menu-list button.danger { color: #ffb3a8; }
+.theme-presets { display: flex; gap: 8px; flex-wrap: wrap; }
+.theme-presets button { height: 44px; padding: 0 16px 0 10px; border-radius: 999px; background: var(--line); display: inline-flex; gap: 8px; align-items: center; font-weight: 600; }
+.theme-presets i { width: 22px; height: 22px; border-radius: 50%; display: inline-block; border: 2px solid rgba(255,255,255,.25); }
+.tgrp { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 4px 16px; }
+.tgrp-h { font-weight: 700; font-size: 14px; color: var(--muted); margin-top: 4px; }
+.trow { display: flex; align-items: center; gap: 10px; min-height: 52px; border-top: 1px solid var(--line); }
+.trow > span { flex: 1; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trow small { color: var(--muted); font-weight: 500; }
+.trow input[type="color"] { width: 48px; height: 40px; border: 0; padding: 0; background: none; border-radius: 12px; cursor: pointer; flex: none; }
+.trow input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.trow input[type="color"]::-webkit-color-swatch { border: 2px solid rgba(255,255,255,.2); border-radius: 12px; }
+.tswatch { flex: none; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(120% 75% at 50% 62%, var(--pg) 0%, var(--pc) 62%); display: grid; place-items: center; font-weight: 800; color: var(--fg); font-size: 14px; }
+/* ===== phông: chữ Inter, số điểm kiểu chấm (Doto) như ảnh mẫu ===== */
+body { font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; }
+.big, .ptot, .sum-table td.tot { font-family: var(--font-num); font-weight: 900; letter-spacing: 0; }
+.sheet > * { flex-shrink: 0; }
+#sessTheme { padding: 0 20px; height: 52px; }
+.plo { font-variant-numeric: tabular-nums; }
+.big { font-size: clamp(40px, 13vh, 100px); line-height: .9; }
+.cards .big { font-size: clamp(34px, 11vh, 70px); }
+.ptot { font-size: clamp(22px, 7vh, 32px); }
+.ptot small, .plo small, .cards .unit { font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
+.pname, .sheet h2, .sess-h h1, .start-title, .seg button { font-family: var(--font-display); letter-spacing: -.02em; }
+.pname { font-weight: 600; }
+
+/* ===== hiệu ứng kính (glass) ===== */
+body { background:
+  radial-gradient(70% 60% at 12% -10%, color-mix(in srgb, var(--p4) 32%, transparent), transparent 70%),
+  radial-gradient(60% 60% at 95% 110%, color-mix(in srgb, var(--p2) 26%, transparent), transparent 70%),
+  var(--bg); }
+.glass-on .panel { background:
+    linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 38%),
+    radial-gradient(120% 80% at 50% 70%, var(--pg) 0%, var(--pc) 66%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 0 0 1px rgba(255,255,255,.14), 0 14px 34px -14px rgba(0,0,0,.6); }
+.glass-on .panel.lead { box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 0 0 3px var(--lime), 0 0 34px color-mix(in srgb, var(--lime) 35%, transparent); }
+.glass-on .seg, .glass-on .tool:not(.end):not(.on), .glass-on .foot .tg { background: rgba(255,255,255,.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px rgba(255,255,255,.06); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }
+.glass-on .sheet { background: color-mix(in srgb, var(--bar) 72%, transparent); -webkit-backdrop-filter: blur(28px) saturate(170%); backdrop-filter: blur(28px) saturate(170%); border: 1px solid rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 30px 60px -20px rgba(0,0,0,.7); }
+.glass-on .scard { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.1); }
+.glass-on .who button, .glass-on .sum-rk, .glass-on .tswatch { box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 0 0 1px rgba(255,255,255,.12); }
+.glass-on .panel .pm, .glass-on .panel .tg:not([aria-pressed="true"]), .glass-on .panel .ptot { box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+.sheet-bg:not([hidden]) .sheet { animation: pop .22s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .sheet-bg:not([hidden]) .sheet { animation: none; } }
+button { transition: transform .12s ease, background-color .15s ease, opacity .15s ease; }
+.win:active, .tg:active, .tool:active, .who button:not(:disabled):active, .menu-list button:active, .close:active, .sess-new:active { transform: scale(.96); }
+.trow input[type="checkbox"] { width: 26px; height: 26px; accent-color: var(--lime); }
+
+.sinput { height: 52px; font: inherit; font-size: 17px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); user-select: text; width: 100%; }
 </style>
 </head>
 <body>
@@ -376,8 +461,8 @@ body { font-family: var(--font-body); }
     </button>
     <button class="tool" id="openChap">Chấp</button>
     <button class="tool" id="openHist">Lịch sử</button>
-    <button class="tool" id="openPlayers">Người chơi</button>
-    <button class="tool danger" id="openReset">Reset</button>
+    <button class="tool end" id="openEnd">Kết thúc</button>
+    <button class="tool icon" id="openMenu" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   </div>
 
   <div class="panels" id="panels"></div>
@@ -385,7 +470,7 @@ body { font-family: var(--font-body); }
   <div class="foot" id="foot" hidden>
     <button class="go" id="laGo">Ghi ván</button>
   </div>
-  <div class="app-credit">Created by <b>ducc.513</b> · v27</div>
+  <div class="app-credit">Created by <b>ducc.513</b> · v30</div>
 </div>
 
 <div class="sheet-bg" id="whoSheet" hidden>
@@ -457,6 +542,70 @@ body { font-family: var(--font-body); }
   </div>
 </div>
 
+<div class="sess" id="sessScr" hidden>
+  <div class="sess-h">
+    <h1>Các phiên chơi</h1>
+    <button class="tool" id="sessTheme">Màu</button>
+    <button class="sess-new" id="sessNew">+ Phiên mới</button>
+  </div>
+  <div class="sess-list" id="sessList"></div>
+</div>
+
+<div class="sheet-bg" id="newSheet" hidden>
+  <form class="sheet" id="newForm" style="width:min(520px,100%)">
+    <h2>Bắt đầu phiên mới</h2>
+    <input class="sinput" id="newSessName" maxlength="30" autocomplete="off" aria-label="Tên phiên">
+    <p class="muted" id="newPlayers"></p>
+<div class="row2">
+    <input class="pin" id="newPin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="Mật khẩu phiên" placeholder="Mật khẩu 4-8 số">
+    <input class="pin" id="newPin2" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="Nhập lại mật khẩu" placeholder="Nhập lại">
+    </div>
+    <p class="muted" id="newMsg">Mật khẩu dùng để Reset điểm và Kết thúc phiên. Kết thúc xong mật khẩu hết tác dụng.</p>
+    <div class="row2">
+      <button type="button" class="close" id="newCancel">Hủy</button>
+      <button type="submit" class="close rand-go" id="newGo">Bắt đầu</button>
+    </div>
+  </form>
+</div>
+
+<div class="sheet-bg" id="sumSheet" hidden>
+  <div class="sheet">
+    <h2 id="sumTitle">Tổng kết</h2>
+    <p class="sum-meta" id="sumMeta"></p>
+    <div style="overflow-x:auto"><table class="sum-table" id="sumTable"></table></div>
+    <div class="row2" id="sumBtns"></div>
+  </div>
+</div>
+
+<div class="sheet-bg" id="menuSheet" hidden>
+  <div class="sheet" style="width:min(560px,100%)">
+    <h2 id="menuTitle">Menu</h2>
+    <div class="menu-list">
+      <button id="mPlayers">Người chơi</button>
+      <button id="mTheme">Màu giao diện</button>
+      <button id="mSess">Danh sách phiên</button>
+      <button id="mFull">Toàn màn hình</button>
+      <button class="danger" id="mReset">Reset điểm</button>
+    </div>
+    <button class="close" id="menuClose">Đóng</button>
+  </div>
+</div>
+
+<div class="sheet-bg" id="themeSheet" hidden>
+  <div class="sheet">
+    <h2>Màu giao diện</h2>
+    <div class="theme-presets" id="themePresets"></div>
+    <div class="tgrp-h">Chung</div>
+    <div class="tgrp" id="themeBase"></div>
+    <div class="tgrp-h">Khung người chơi (màu viền · màu giữa)</div>
+    <div class="tgrp" id="themeSlots"></div>
+    <div class="row2">
+      <button class="close" id="themeDefault">Về mặc định</button>
+      <button class="close rand-go" id="themeClose">Xong</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" hidden></div>
 
 <div class="rotate"><div><div class="phone"></div><p>Xoay ngang điện thoại</p><small>App tính điểm dùng ở màn hình ngang</small></div></div>
@@ -508,29 +657,48 @@ function seed() {
   const s = { players, nextId: 5, mode: "369", history: [] };
   return s;
 }
-function load() {
+/* ---------- phiên chơi ----------
+   Mỗi phiên = một bộ người chơi + điểm + lịch sử của mọi chế độ, có mật khẩu riêng (bắt buộc khi tạo).
+   Mật khẩu dùng cho Reset và Kết thúc. Kết thúc phiên: chốt bảng tổng kết, xóa mật khẩu, phiên chỉ còn để xem. */
+const SKEY = "bida-sessions-v1";
+function normalize(s) {
+  if (!Array.isArray(s.players)) s.players = seed().players;
+  s.players.forEach((p, i) => { if (p.c == null) p.c = i % PC.length; });
+  if (!s.nextId) s.nextId = Math.max(0, ...s.players.map(p => p.id)) + 1;
+  if (!MODES[s.mode] && s.mode !== "la") s.mode = "369";
+  if (s.lastDen == null) s.lastDen = s.mode === "la" ? "369" : s.mode;
+  if (!Array.isArray(s.history)) s.history = [];
+  return s;
+}
+const newSid = () => "s" + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36);
+function loadDB() {
+  try { const raw = localStorage.getItem(SKEY); if (raw) { const db = JSON.parse(raw); db.list.forEach(normalize); return db; } } catch (e) {}
+  const db = { active: null, list: [] };
+  // chuyển dữ liệu bản cũ (chưa có phiên) thành "Phiên cũ"
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
-      const s = JSON.parse(raw);
-      s.players.forEach((p, i) => { if (p.c == null) p.c = i % PC.length; });
-      if (s.pin && !s.pins) { s.pins = { "59": s.pin, "369": s.pin, "4710": s.pin, la: s.pin }; delete s.pin; }
-      if (!MODES[s.mode] && s.mode !== "la") s.mode = "369";
-      return s;
+      const s = normalize(JSON.parse(raw));
+      const old = s.pins ? Object.values(s.pins).find(Boolean) : s.pin;
+      delete s.pins;
+      s.pin = old || null;
+      s.id = newSid(); s.name = "Phiên cũ";
+      s.created = s.history.reduce((a, h) => Math.min(a, h.t || a), Date.now());
+      db.list.push(s); db.active = s.id;
     }
   } catch (e) {}
-  return seed();
+  return db;
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function save() { try { localStorage.setItem(SKEY, JSON.stringify(DB)); } catch (e) {} }
 
-let S = load();
-if (S.lastDen == null) S.lastDen = S.mode === "la" ? "369" : S.mode;
+let DB = loadDB();
+let S = DB.list.find(x => x.id === DB.active && !x.ended) || null;
 let rows = {}, winner = null, x2 = false, pending = null;
 
 const $ = id => document.getElementById(id);
 const nameOf = id => (S.players.find(p => p.id === id) || { name: "?" }).name;
 const colorOf = p => "var(" + PC[p.c % PC.length] + ")";
-const tint = p => "--pc:" + colorOf(p) + ";--pg:var(--g" + (p.c % PC.length + 1) + ")";
+const tint = p => { const k = p.c % PC.length + 1; return "--pc:var(--p" + k + ");--pg:var(--g" + k + ");--fg:var(--f" + k + ");--soft:var(--s" + k + ")"; };
 const fmt = n => (n > 0 ? "+" : "") + n;
 const isLa = () => S.mode === "la";
 
@@ -592,16 +760,18 @@ const vanNow = () => inMode().filter(([h]) => endsVan(h)).length + 1;
 const inModeAll = () => S.history.map((x, i) => [x, i]).filter(([x]) => modeOf(x) === S.mode);
 const inMode = () => inModeAll().filter(([x]) => !x.deleted);
 function hhmm(t) { const d = new Date(t); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
-function totals() {
+// tổng điểm của một chế độ trong một phiên
+function modeTotals(s, mode) {
   const t = {};
-  S.players.forEach(p => t[p.id] = 0);
+  s.players.forEach(p => t[p.id] = 0);
   // bài lá: lỗ 10 của ván đang chơi chưa cộng vào Tổng, hết ván (Ghi ván) mới cộng
-  const list = inMode().map(([h]) => h);
+  const list = s.history.filter(h => !h.deleted && modeOf(h) === mode);
   let lastEnd = -1;
-  if (S.mode === "la") list.forEach((h, i) => { if (!h.lo10) lastEnd = i; });
+  if (mode === "la") list.forEach((h, i) => { if (!h.lo10) lastEnd = i; });
   list.filter((h, i) => !(h.lo10 && i > lastEnd)).forEach(h => Object.entries(h.delta).forEach(([id, v]) => { if (id in t) t[id] += v; }));
   return t;
 }
+const totals = () => modeTotals(S, S.mode);
 function row(id) { return rows[id] || (rows[id] = { left: LA.cards, chay: false, seo: 0 }); }
 
 let toastTimer;
@@ -612,6 +782,7 @@ function toast(msg) {
 
 /* ---------- render ---------- */
 function render() {
+  if (!S) return;
   $("m-59").setAttribute("aria-pressed", String(S.mode === "59"));
   $("m-369").setAttribute("aria-pressed", String(S.mode === "369"));
   $("m-4710").setAttribute("aria-pressed", String(S.mode === "4710"));
@@ -736,7 +907,7 @@ function commitDen(fouler) {
   d.delta = delta;
   const c = fouler != null && chapOf(fouler, eater);
   if (c && c.n === ball.n) d.chap = c.x;
-  S.history.push(d); save();
+  d.t = Date.now(); S.history.push(d); save();
   $("whoSheet").hidden = true; pending = null;
   render();
   toast(nameOf(eater) + " +" + d.delta[eater] + (fouler != null ? " · " + nameOf(fouler) + " " + d.delta[fouler] : " · cả bàn"));
@@ -751,7 +922,7 @@ function askLo10(eater) {
 }
 function commitLo10(eater, fouler) {
   const d = { type: "la", lo10: true, pts: LA.lo10, eater, fouler, delta: denCalc(S.players, { pts: LA.lo10, eater, fouler }) };
-  S.history.push(d); save();
+  d.t = Date.now(); S.history.push(d); save();
   $("whoSheet").hidden = true;
   render();
   toast(nameOf(eater) + " ăn lỗ 10 · +" + LA.lo10 + " · " + nameOf(fouler) + " -" + LA.lo10);
@@ -769,7 +940,7 @@ function spin() {
   let k = 0, delay = 50;
   (function tick() {
     const p = ps[k % ps.length];
-    box.textContent = p.name; box.style.setProperty("--pc", colorOf(p));
+    box.textContent = p.name; box.style.cssText = tint(p);
     k++;
     if (k < total) { delay *= 1.12; randTimer = setTimeout(tick, Math.min(delay, 320)); }
     else box.classList.add("done");
@@ -856,7 +1027,7 @@ $("laGo").onclick = () => {
   S.players.forEach(p => snap[p.id] = { ...row(p.id) });
   const d = { type: "la", winner, x2, rows: snap };
   d.delta = laCalc(S.players, d);
-  S.history.push(d); save();
+  d.t = Date.now(); S.history.push(d); save();
   toast("Đã ghi ván · cộng điểm ván và lỗ 10 vào Tổng");
   rows = {}; winner = null; x2 = false;
   render();
@@ -869,40 +1040,48 @@ $("undo").onclick = () => {
 $("whoCancel").onclick = () => { $("whoSheet").hidden = true; pending = null; };
 $("openHist").onclick = () => { renderHist(); $("histSheet").hidden = false; };
 $("histClose").onclick = () => { $("histSheet").hidden = true; };
-$("openPlayers").onclick = () => { renderPlayers(); $("playerSheet").hidden = false; };
+
 $("playersClose").onclick = () => { $("playerSheet").hidden = true; };
 // Reset có mật khẩu. Lần đầu bấm Reset sẽ tạo mật khẩu.
 function hashPin(v) { let h = 2166136261; for (const ch of "bida:" + v) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
-// mỗi chế độ có mật khẩu reset riêng
-function pinOf() { if (!S.pins) S.pins = {}; return S.pins[S.mode]; }
+// mật khẩu theo phiên: đặt khi tạo phiên, dùng cho Reset và Kết thúc
+const pinOf = () => S.pin;
 const modeName = () => S.mode === "la" ? "Bài lá" : "Đền " + MODES[S.mode].label;
-function openReset() {
+let pinFor = "reset";
+function openPin(purpose) {
+  pinFor = purpose;
   const setup = !pinOf();
-  $("pinTitle").textContent = (setup ? "Tạo mật khẩu Reset · " : "Reset · ") + modeName();
+  if (purpose === "end" && setup) { endSession(); return; }
+  $("pinTitle").textContent = setup ? "Đặt mật khẩu cho phiên · " + S.name : purpose === "end" ? "Kết thúc phiên · " + S.name : "Reset · " + modeName();
   $("pin2").hidden = !setup;
   $("pin").value = ""; $("pin2").value = "";
-  $("pin").placeholder = setup ? "Mật khẩu mới (4-8 số)" : "";
-  $("pinMsg").textContent = setup ? "Mật khẩu này chỉ dùng cho " + modeName() + ". Tạo xong sẽ xóa điểm của chế độ này luôn." : "Xóa điểm và lịch sử của " + modeName() + ". Các chế độ khác giữ nguyên.";
-  $("pinGo").textContent = setup ? "Tạo và xóa điểm" : "Xóa hết điểm";
+  $("pin").placeholder = setup ? "Mật khẩu mới (4-8 số)" : "Mật khẩu phiên";
+  $("pinMsg").textContent = setup ? "Phiên này chưa có mật khẩu. Đặt để dùng cho Reset và Kết thúc." + (purpose === "reset" ? " Đặt xong sẽ xóa điểm " + modeName() + " luôn." : "")
+    : purpose === "end" ? "Chốt bảng tổng kết. Kết thúc xong mật khẩu này hết tác dụng, phiên sau đặt mật khẩu mới."
+    : "Xóa điểm và lịch sử của " + modeName() + " trong phiên này. Các chế độ khác giữ nguyên.";
+  $("pinGo").textContent = setup ? (purpose === "reset" ? "Đặt và xóa điểm" : "Lưu mật khẩu") : purpose === "end" ? "Kết thúc phiên" : "Xóa hết điểm";
+  $("pinGo").classList.toggle("danger", purpose === "reset");
+  $("pinGo").classList.toggle("rand-go", purpose !== "reset");
   $("pinSheet").hidden = false;
   setTimeout(() => $("pin").focus(), 50);
 }
-$("openReset").onclick = openReset;
-$("pinCancel").onclick = () => { $("pinSheet").hidden = true; };
+$("pinCancel").onclick = () => { $("pinSheet").hidden = true; if (pinFor === "setup" && !pinOf()) showSessions(); };
 $("pinForm").addEventListener("submit", e => {
   e.preventDefault();
   const v = $("pin").value.trim();
   if (!pinOf()) {
     if (!/^\d{4,8}$/.test(v)) { $("pinMsg").textContent = "Mật khẩu cần 4 đến 8 chữ số."; return; }
     if (v !== $("pin2").value.trim()) { $("pinMsg").textContent = "Hai lần nhập không khớp. Nhập lại nhé."; return; }
-    S.pins[S.mode] = hashPin(v);
+    S.pin = hashPin(v); save();
+    if (pinFor === "setup") { $("pinSheet").hidden = true; toast("Đã đặt mật khẩu phiên"); return; }
   } else if (hashPin(v) !== pinOf()) {
     $("pinMsg").textContent = "Sai mật khẩu."; $("pin").value = ""; return;
   }
+  $("pinSheet").hidden = true;
+  if (pinFor === "end") { endSession(); return; }
   S.history = S.history.filter(h => modeOf(h) !== S.mode);
   if (S.mode === "la") { rows = {}; winner = null; }
-  save();
-  $("pinSheet").hidden = true; render(); toast("Đã xóa điểm " + modeName());
+  save(); render(); toast("Đã xóa điểm " + modeName());
 });
 $("addForm").addEventListener("submit", e => {
   e.preventDefault();
@@ -920,7 +1099,7 @@ document.querySelectorAll(".sheet-bg").forEach(bg => bg.addEventListener("click"
 async function lockLandscape() {
   try {
     const standalone = matchMedia("(display-mode: fullscreen)").matches || matchMedia("(display-mode: standalone)").matches;
-    if (!standalone && document.documentElement.requestFullscreen && /Android/.test(navigator.userAgent)) await document.documentElement.requestFullscreen();
+    if (!standalone && !document.fullscreenElement) await goFull();
     if (screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape");
   } catch (e) {}
 }
@@ -946,6 +1125,177 @@ async function keepAwake() { try { if (!lock && navigator.wakeLock) { lock = awa
 document.addEventListener("pointerdown", keepAwake);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") keepAwake(); });
 
+/* ---------- toàn màn hình ---------- */
+const docEl = document.documentElement;
+const canFull = !!(docEl.requestFullscreen || docEl.webkitRequestFullscreen) && (document.fullscreenEnabled || document.webkitFullscreenEnabled);
+async function goFull() { try { if (docEl.requestFullscreen) await docEl.requestFullscreen({ navigationUI: "hide" }); else if (docEl.webkitRequestFullscreen) docEl.webkitRequestFullscreen(); } catch (e) {} }
+async function toggleFull() {
+  const on = document.fullscreenElement || document.webkitFullscreenElement;
+  try { if (on) { if (document.exitFullscreen) await document.exitFullscreen(); else document.webkitExitFullscreen(); } else { await goFull(); lockLandscape(); } } catch (e) {}
+}
+
+/* ---------- màu giao diện (lưu trên máy, dùng chung mọi phiên) ---------- */
+const TKEY = "bida-theme-v1";
+const THEMES = {
+  "Mặc định": { bg: "#000000", bar: "#161616", acc: "#e6f65a", slots: [["#9fe8c8", "#e0f35c"], ["#a9cff7", "#e4f4ff"], ["#ffb9a3", "#ffe58c"], ["#cbb8ff", "#f5d0ff"], ["#f3ee82", "#fffbd6"], ["#8fe3df", "#d2f7a8"]] },
+  "Tím hồng": { bg: "#0b0610", bar: "#1a1020", acc: "#ff9bdc", slots: [["#2a0f33", "#c04a9a"], ["#1a1446", "#5b4bd6"], ["#3a0d22", "#d0457a"], ["#0f2440", "#3f86d8"], ["#2c1838", "#9a5fd0"], ["#0e2b2e", "#2fa3a0"]] },
+  "Tím xanh": { bg: "#000000", bar: "#13111f", acc: "#e9f24a", slots: [["#1b1080", "#6a5cff"], ["#0d2a7a", "#3fa0ff"], ["#3a1080", "#b05cff"], ["#102060", "#5f7dff"], ["#22105c", "#8a6bff"], ["#0b3a66", "#36c2ff"]] },
+  "Bàn xanh": { bg: "#06120d", bar: "#10231a", acc: "#f0b545", slots: [["#13503a", "#2f9b6d"], ["#173f7a", "#3a74c9"], ["#6a2030", "#b4485a"], ["#4b2a75", "#8a5bbd"], ["#7a3f12", "#c97a35"], ["#125a60", "#2aa0aa"]] }
+};
+const cloneTheme = t => ({ bg: t.bg, bar: t.bar, acc: t.acc, glass: t.glass !== false, slots: t.slots.map(x => x.slice()) });
+let TH = (() => { try { const t = JSON.parse(localStorage.getItem(TKEY)); if (t && t.slots && t.slots.length === 6) return cloneTheme(t); } catch (e) {} return cloneTheme(THEMES["Mặc định"]); })();
+function lum(hex) {
+  const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+  return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+}
+function applyTheme() {
+  const r = docEl.style;
+  r.setProperty("--bg", TH.bg); r.setProperty("--bar", TH.bar);
+  r.setProperty("--lime", TH.acc); r.setProperty("--brass", TH.acc);
+  r.setProperty("--acc-ink", lum(TH.acc) > .35 ? "#0b0b0b" : "#ffffff");
+  r.setProperty("--line", lum(TH.bar) > .3 ? "rgba(0,0,0,.14)" : "color-mix(in srgb, " + TH.bar + " 80%, #fff 12%)");
+  TH.slots.forEach(([c, g], i) => {
+    const dark = (lum(c) * .6 + lum(g) * .4) < .3;
+    r.setProperty("--p" + (i + 1), c); r.setProperty("--g" + (i + 1), g);
+    r.setProperty("--f" + (i + 1), dark ? "#ffffff" : "#0b0b0b");
+    r.setProperty("--s" + (i + 1), dark ? "rgba(255,255,255,.14)" : "rgba(0,0,0,.08)");
+  });
+  document.body.classList.toggle("glass-on", TH.glass);
+  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = TH.bg;
+}
+function saveTheme() { try { localStorage.setItem(TKEY, JSON.stringify(TH)); } catch (e) {} applyTheme(); render(); }
+function colorRow(label, get, set) {
+  const inp = el("input", { type: "color", "aria-label": label });
+  inp.value = get(); inp.addEventListener("input", () => { set(inp.value); saveTheme(); });
+  return inp;
+}
+function openTheme() {
+  $("themePresets").replaceChildren(...Object.entries(THEMES).map(([name, t]) => el("button", { onclick: () => { const g = TH.glass; TH = cloneTheme(t); TH.glass = g; saveTheme(); openTheme(); } }, [
+    el("i", { style: "background:radial-gradient(circle at 50% 70%, " + t.slots[0][1] + ", " + t.slots[0][0] + " 70%);box-shadow:0 0 0 3px " + t.bg + ", 0 0 0 5px " + t.acc }), document.createTextNode(name)])));
+  const glass = el("input", { type: "checkbox", "aria-label": "Hiệu ứng kính" }); glass.checked = TH.glass;
+  glass.addEventListener("change", () => { TH.glass = glass.checked; saveTheme(); });
+  $("themeBase").replaceChildren(
+    el("label", { class: "trow" }, [el("span", { text: "Nền" }), colorRow("Màu nền", () => TH.bg, v => TH.bg = v)]),
+    el("label", { class: "trow" }, [el("span", { text: "Thanh & bảng" }), colorRow("Màu thanh và bảng", () => TH.bar, v => TH.bar = v)]),
+    el("label", { class: "trow" }, [el("span", { text: "Màu nhấn" }), colorRow("Màu nhấn", () => TH.acc, v => TH.acc = v)]),
+    el("label", { class: "trow" }, [el("span", { text: "Hiệu ứng kính" }), glass]));
+  const ps = (S || lastSession() || { players: [] }).players;
+  $("themeSlots").replaceChildren(...TH.slots.map((sl, i) => {
+    const who = ps.filter(p => p.c % PC.length === i).map(p => p.name).join(", ");
+    return el("div", { class: "trow" }, [
+      el("div", { class: "tswatch", style: tint({ c: i }), text: String(i + 1) }),
+      el("span", {}, [document.createTextNode(who || "Màu " + (i + 1)), ...(who ? [] : [el("small", { text: " · chưa ai dùng" })])]),
+      colorRow("Màu viền khung " + (i + 1), () => sl[0], v => sl[0] = v),
+      colorRow("Màu giữa khung " + (i + 1), () => sl[1], v => sl[1] = v)]);
+  }));
+  $("themeSheet").hidden = false;
+}
+$("themeDefault").onclick = () => { TH = cloneTheme(THEMES["Mặc định"]); saveTheme(); openTheme(); };
+$("themeClose").onclick = () => { $("themeSheet").hidden = true; };
+$("sessTheme").onclick = openTheme;
+
+/* ---------- danh sách phiên ---------- */
+const lastSession = () => DB.list.slice().sort((a, b) => b.created - a.created)[0] || null;
+function fmtWhen(t) { const d = new Date(t); return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + " · " + hhmm(t); }
+function fmtDur(ms) { const m = Math.max(1, Math.round(ms / 60000)); return m < 60 ? m + " phút" : Math.floor(m / 60) + " giờ" + (m % 60 ? " " + (m % 60) + " phút" : ""); }
+const MODE_ORDER = ["59", "369", "4710", "la"];
+function summaryOf(s) {
+  if (s.summary) return s.summary;
+  const modes = MODE_ORDER.map(m => ({ m, label: m === "la" ? "Bài lá" : "Đền " + MODES[m].label, n: s.history.filter(h => !h.deleted && modeOf(h) === m).length, t: modeTotals(s, m) })).filter(x => x.n);
+  const grand = {};
+  s.players.forEach(p => grand[p.id] = modes.reduce((a, x) => a + (x.t[p.id] || 0), 0));
+  return { modes, grand, players: s.players.map(p => ({ id: p.id, name: p.name, c: p.c })) };
+}
+const ranked = sum => sum.players.slice().sort((a, b) => sum.grand[b.id] - sum.grand[a.id]);
+function closeSheets() { document.querySelectorAll(".sheet-bg").forEach(b => b.hidden = true); pending = null; }
+function showSessions() {
+  closeSheets();
+  const list = DB.list.slice().sort((a, b) => (!!a.ended - !!b.ended) || b.created - a.created);
+  $("sessList").replaceChildren(...(list.length ? list.map(s => {
+    const sum = summaryOf(s), live = !s.ended;
+    return el("button", { class: "scard" + (live ? " live" : ""), onclick: () => live ? openSession(s.id) : openSummary(s) }, [
+      el("div", { class: "top" }, [el("span", { class: "nm", text: s.name }), el("span", { class: "st", text: live ? "Đang chơi" : "Đã kết thúc" })]),
+      el("div", { class: "meta", text: fmtWhen(s.created) + (s.ended ? " · " + fmtDur(s.ended - s.created) : "") + " · " + sum.players.length + " người" + (sum.modes.length ? " · " + sum.modes.map(x => x.label).join(", ") : "") }),
+      el("div", { class: "rank" }, ranked(sum).map(p => el("span", {}, [document.createTextNode(p.name + " "), el("b", { text: fmt(sum.grand[p.id]) })])))
+    ]);
+  }) : [el("p", { class: "sess-empty", text: "Chưa có phiên nào. Bấm “+ Phiên mới” để bắt đầu." })]));
+  $("sessScr").hidden = false;
+}
+function openSession(id) {
+  S = DB.list.find(x => x.id === id); DB.active = id;
+  rows = {}; winner = null; x2 = false; pending = null;
+  save(); render(); closeSheets();
+  $("sessScr").hidden = true;
+  if (!S.pin) openPin("setup");
+}
+$("sessNew").onclick = () => {
+  const last = lastSession();
+  $("newSessName").value = "Phiên " + fmtWhen(Date.now());
+  $("newPin").value = ""; $("newPin2").value = "";
+  const ps = last ? last.players : seed().players;
+  $("newPlayers").textContent = "Người chơi: " + ps.map(p => p.name).join(", ") + ". Sửa được trong Menu → Người chơi.";
+  $("newMsg").textContent = "Mật khẩu dùng để Reset điểm và Kết thúc phiên. Kết thúc xong mật khẩu hết tác dụng.";
+  $("newSheet").hidden = false;
+  setTimeout(() => $("newPin").focus(), 60);
+};
+$("newCancel").onclick = () => { $("newSheet").hidden = true; };
+$("newForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = $("newPin").value.trim();
+  if (!/^\d{4,8}$/.test(v)) { $("newMsg").textContent = "Mật khẩu cần 4 đến 8 chữ số."; return; }
+  if (v !== $("newPin2").value.trim()) { $("newMsg").textContent = "Hai lần nhập không khớp. Nhập lại nhé."; $("newPin2").value = ""; return; }
+  const last = lastSession(), base = last ? last : seed();
+  const s = normalize({
+    id: newSid(), name: $("newSessName").value.trim() || "Phiên " + fmtWhen(Date.now()), created: Date.now(), pin: hashPin(v),
+    players: base.players.map(p => ({ id: p.id, name: p.name, c: p.c })), nextId: base.nextId, mode: base.mode || "369", lastDen: base.lastDen, history: [], chaps: {}
+  });
+  DB.list.push(s);
+  openSession(s.id);
+  toast("Bắt đầu " + s.name);
+});
+
+/* ---------- tổng kết ---------- */
+function openSummary(s, live) {
+  const sum = summaryOf(s);
+  $("sumTitle").textContent = (live ? "Tổng kết · " : "") + s.name;
+  $("sumMeta").textContent = fmtWhen(s.created) + (s.ended ? " → " + hhmm(s.ended) + " · " + fmtDur(s.ended - s.created) : " · đang chơi " + fmtDur(Date.now() - s.created)) + " · " + sum.modes.reduce((a, x) => a + x.n, 0) + " lượt";
+  const head = el("tr", {}, [el("th", { text: "Người chơi" }), ...sum.modes.map(x => el("th", { text: x.label })), el("th", { text: "Tổng" })]);
+  const body = ranked(sum).map((p, i) => el("tr", {}, [
+    el("td", {}, [el("span", { class: "sum-rk", style: tint(p), text: String(i + 1) }), document.createTextNode(p.name)]),
+    ...sum.modes.map(x => el("td", { text: fmt(x.t[p.id] || 0) })),
+    el("td", { class: "tot", text: fmt(sum.grand[p.id]) })]));
+  $("sumTable").replaceChildren(el("thead", {}, [head]), el("tbody", {}, body));
+  $("sumBtns").style.gridTemplateColumns = live ? "1fr 1fr" : "1fr";
+  $("sumBtns").replaceChildren(...(live ? [
+    el("button", { class: "close", text: "Chơi tiếp", onclick: () => { $("sumSheet").hidden = true; } }),
+    el("button", { class: "close rand-go", text: "Kết thúc phiên", onclick: () => { $("sumSheet").hidden = true; openPin("end"); } })
+  ] : [el("button", { class: "close", text: "Đóng", onclick: () => { $("sumSheet").hidden = true; } })]));
+  $("sumSheet").hidden = false;
+}
+function endSession() {
+  S.summary = summaryOf(S); S.ended = Date.now(); S.pin = null;
+  const done = S; DB.active = null; S = null;
+  rows = {}; winner = null;
+  save(); showSessions(); openSummary(done);
+  toast("Đã kết thúc phiên · mật khẩu đã reset");
+}
+$("openEnd").onclick = () => openSummary(S, true);
+
+/* ---------- menu ---------- */
+$("openMenu").onclick = () => {
+  $("menuTitle").textContent = S.name;
+  $("mReset").textContent = "Reset điểm · " + modeName();
+  $("mFull").hidden = !canFull;
+  $("menuSheet").hidden = false;
+};
+$("menuClose").onclick = () => { $("menuSheet").hidden = true; };
+$("mPlayers").onclick = () => { $("menuSheet").hidden = true; renderPlayers(); $("playerSheet").hidden = false; };
+$("mTheme").onclick = () => { $("menuSheet").hidden = true; openTheme(); };
+$("mSess").onclick = () => showSessions();
+$("mReset").onclick = () => { $("menuSheet").hidden = true; openPin("reset"); };
+$("mFull").onclick = () => { $("menuSheet").hidden = true; toggleFull(); };
+
+applyTheme();
 render();
 
 // Mở đầu: "Created by ducc.513" gõ từng chữ, rồi sang màn Start.
@@ -985,7 +1335,7 @@ render();
     if (staged) return; staged = true; clearTimeout(timer);
     sp.classList.add("stage2"); $("startScr").hidden = false;
   }
-  $("startBtn").onclick = () => { keepAwake(); lockLandscape(); sp.classList.add("out"); setTimeout(() => sp.remove(), 600); };
+  $("startBtn").onclick = () => { keepAwake(); lockLandscape(); showSessions(); sp.classList.add("out"); setTimeout(() => sp.remove(), 600); };
   $("intro").addEventListener("click", toStart);
   function draw() {
     const a = pre.slice(0, i), b = i > pre.length ? name.slice(0, i - pre.length) : "";
