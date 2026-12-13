@@ -515,7 +515,7 @@ html { background: var(--bg); }
   <div class="foot" id="foot" hidden>
     <button class="go" id="laGo">Ghi ván</button>
   </div>
-  <div class="app-credit">Created by <b>ducc.513</b> · v40</div>
+  <div class="app-credit">Created by <b>ducc.513</b> · v41</div>
 </div>
 
 <div class="sheet-bg" id="whoSheet" hidden>
@@ -1169,12 +1169,7 @@ function fitScreen() {
   if (typing()) return;
   document.documentElement.classList.toggle("rot", devicePortrait());
   const k = probe.clientWidth + "x" + probe.clientHeight; if (k === lastFit) return; lastFit = k;
-  let w = probe.clientWidth || window.innerWidth, h = probe.clientHeight || window.innerHeight;
-  // iPhone mở từ icon: khung nhìn hay bị hụt đúng bằng thanh giờ/pin (lỗi iOS), nên lấy luôn kích thước cả màn hình
-  if (isStandalone && iosDev) {
-    const a = Math.min(screen.width, screen.height), b = Math.max(screen.width, screen.height);
-    if (a && b) { const portrait = devicePortrait(); w = portrait ? a : b; h = portrait ? b : a; }
-  }
+  const w = probe.clientWidth || window.innerWidth, h = probe.clientHeight || window.innerHeight;
   r.setProperty("--sw", w + "px"); r.setProperty("--sh", h + "px");
 }
 fitScreen();
