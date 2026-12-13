@@ -465,6 +465,8 @@ button.chap-now { animation: tapme 1.4s ease-in-out infinite; }
 @keyframes tapme { 0%, 100% { background: var(--dark); color: var(--lime); box-shadow: 0 0 0 0 transparent; } 50% { background: var(--lime); color: var(--acc-ink); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lime) 35%, transparent); } }
 @media (prefers-reduced-motion: reduce) { button.chap-now { animation: none; box-shadow: 0 0 0 2px var(--lime); } }
 
+html { background: var(--bg); }
+
 .sinput { height: 52px; font: inherit; font-size: 17px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); user-select: text; width: 100%; }
 </style>
 </head>
@@ -514,7 +516,7 @@ button.chap-now { animation: tapme 1.4s ease-in-out infinite; }
   <div class="foot" id="foot" hidden>
     <button class="go" id="laGo">Ghi ván</button>
   </div>
-  <div class="app-credit">Created by <b>ducc.513</b> · v38</div>
+  <div class="app-credit">Created by <b>ducc.513</b> · v39</div>
 </div>
 
 <div class="sheet-bg" id="whoSheet" hidden>
@@ -1152,6 +1154,7 @@ const probe = document.createElement("div");
 probe.style.cssText = "position:fixed;top:0;left:0;right:0;bottom:0;visibility:hidden;pointer-events:none;z-index:-1";
 document.documentElement.appendChild(probe);
 let lastFit = "";
+const iosDev = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const isStandalone = matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone === true;
 document.documentElement.classList.toggle("sa", isStandalone);
 const typing = () => { const a = document.activeElement; return a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA") && a.type !== "color" && a.type !== "checkbox"; };
@@ -1167,7 +1170,12 @@ function fitScreen() {
   if (typing()) return;
   document.documentElement.classList.toggle("rot", devicePortrait());
   const k = probe.clientWidth + "x" + probe.clientHeight; if (k === lastFit) return; lastFit = k;
-  const w = probe.clientWidth || window.innerWidth, h = probe.clientHeight || window.innerHeight;
+  let w = probe.clientWidth || window.innerWidth, h = probe.clientHeight || window.innerHeight;
+  // iPhone mở từ icon: khung nhìn hay bị hụt đúng bằng thanh giờ/pin (lỗi iOS), nên lấy luôn kích thước cả màn hình
+  if (isStandalone && iosDev) {
+    const a = Math.min(screen.width, screen.height), b = Math.max(screen.width, screen.height);
+    if (a && b) { const portrait = devicePortrait(); w = portrait ? a : b; h = portrait ? b : a; }
+  }
   r.setProperty("--sw", w + "px"); r.setProperty("--sh", h + "px");
 }
 fitScreen();
