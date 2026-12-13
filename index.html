@@ -236,15 +236,15 @@ button.chap-now:active { filter: brightness(.85); }
 @media (prefers-reduced-motion: reduce) { .splash-line { animation: none; width: min(260px, 60vw); } .splash-text .cur { animation: none; } }
 
 /* cầm dọc: tự xoay cả giao diện sang ngang (iPhone không cho web khóa xoay, nên xoay bằng CSS) */
+/* cầm dọc: chặn bằng màn nhắc xoay ngang (cầm ngang thì iOS ẩn giờ/pin, app kín màn hình).
+   Hướng lấy theo máy thật (JS gắn class rot), nên bàn phím bật lên không làm hiện màn nhắc. */
 .rotate { display: none; }
-/* xoay theo hướng cầm máy thật (JS gắn class rot), không theo khung nhìn, để bàn phím bật lên không làm app nhảy sang dọc */
-html.rot, html.rot body { overflow: hidden; }
-html.rot body { position: fixed; top: 0; left: 0; width: 100vh; width: var(--sh, 100dvh); height: var(--sw, 100vw); transform-origin: top left; transform: rotate(90deg) translateY(-100%); }
-html.rot .app { height: 100%;
-    padding-left: max(12px, calc(env(safe-area-inset-top, 0px) + 6px)); padding-right: 10px;
-    padding-top: 10px; padding-bottom: 20px; }
-html.rot.sa .app { padding-left: max(62px, calc(env(safe-area-inset-top, 0px) + 6px)); }
-html.rot .app-credit { bottom: 3px; }
+html.rot .rotate { display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; background: var(--bg); color: var(--ink); text-align: center; padding: 24px; }
+html.rot .rotate p { margin: 22px 0 6px; font-family: var(--font-display); font-weight: 700; font-size: 22px; }
+html.rot .rotate small { color: var(--muted); font-size: 14px; line-height: 1.4; }
+.rotate .phone { width: 52px; height: 92px; margin: 0 auto; border: 3px solid var(--lime); border-radius: 14px; position: relative; animation: turn 2.2s ease-in-out infinite; }
+.rotate .phone::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: 14px; height: 3px; margin-left: -7px; border-radius: 2px; background: var(--lime); }
+@media (prefers-reduced-motion: reduce) { .rotate .phone { animation: none; transform: rotate(-90deg); } }
 @keyframes turn { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
 
 /* ===== Giao diện mới: nền đen, khung màu pastel gradient, số điểm đen thật to, nút dạng viên thuốc ===== */
@@ -340,8 +340,6 @@ body { font-family: var(--font-body); }
 /* ===== danh sách phiên ===== */
 .sess { position: fixed; inset: 0; z-index: 45; background: var(--bg); overflow-y: auto; display: flex; flex-direction: column; gap: 16px;
   padding: max(16px, env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) 40px max(18px, env(safe-area-inset-left, 0px)); }
-html.rot .sess { position: absolute; padding-left: max(14px, calc(env(safe-area-inset-top, 0px) + 8px)); }
-html.rot.sa .sess { padding-left: max(62px, calc(env(safe-area-inset-top, 0px) + 8px)); }
 .sess-h { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .sess-h h1 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 26px; flex: 1; letter-spacing: -.01em; }
 .sess-new { height: 52px; padding: 0 24px; border-radius: 999px; background: var(--lime); color: var(--acc-ink); font-weight: 700; font-size: 17px; font-family: var(--font-display); }
@@ -452,7 +450,10 @@ button { transition: transform .12s ease, background-color .15s ease, opacity .1
 
 /* số điểm cân đối: cỡ theo khung (đúng cả khi xoay dọc), dấu nhỏ, căn giữa */
 .panel { container-type: size; }
-.panel .big { font-size: clamp(36px, min(22cqh, 30cqw), 110px); line-height: 1; }
+.panel .big { font-size: clamp(28px, min(19cqh, 30cqw), 110px); line-height: 1; min-height: 1em; flex: 1 0 auto; }
+.panel .balls.four .ball { width: min(64px, 100%, 20cqh); }
+.panel .balls.six .ball { width: min(54px, 28%, 17cqh); }
+@container (max-height: 280px) { .panel .hint { height: 26px; font-size: 11px; } .panel { gap: 8px; } }
 .panel .cards .big { font-size: clamp(30px, min(15cqh, 22cqw), 76px); }
 .num-wrap { display: inline-flex; align-items: center; gap: .04em; }
 .sgn { font-size: .62em; font-weight: 700; line-height: 1; transform: translateY(-.02em); opacity: .9; }
@@ -515,7 +516,7 @@ html { background: var(--bg); }
   <div class="foot" id="foot" hidden>
     <button class="go" id="laGo">Ghi ván</button>
   </div>
-  <div class="app-credit">Created by <b>ducc.513</b> · v43</div>
+  <div class="app-credit">Created by <b>ducc.513</b> · v45</div>
 </div>
 
 <div class="sheet-bg" id="whoSheet" hidden>
@@ -646,7 +647,7 @@ html { background: var(--bg); }
 
 <div class="toast" id="toast" hidden></div>
 
-<div class="rotate"><div><div class="phone"></div><p>Xoay ngang điện thoại</p><small>App tính điểm dùng ở màn hình ngang</small></div></div>
+<div class="rotate"><div><div class="phone"></div><p>Xoay ngang điện thoại</p><small>App chỉ dùng khi cầm ngang.<br>Nếu không xoay được, tắt Khóa xoay màn hình trong Trung tâm điều khiển.</small></div></div>
 
 <script>
 const MODES = {
